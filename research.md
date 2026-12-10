@@ -71,19 +71,27 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
 </section>
 <section class="section research-applications">
   <div class="container">
-    <span class="section-kicker">Applications</span>
-    <h2 class="section-title">Energy materials and electrochemical devices</h2>
-    <p class="section-lead">The research connects fundamental electrochemistry with energy storage, electrolysis and sensing. The following published studies illustrate the breadth of these applications.</p>
+    <span class="section-kicker">Recent publications</span>
+    <h2 class="section-title">Recent research highlights</h2>
+    <p class="section-lead">Selected recent publications across our research themes.</p>
     <div class="research-application-grid">
-      {% assign ids = "2,6,23" | split: "," %}
-      {% for id in ids %}
-        {% assign n = id | plus: 0 %}
-        {% assign paper = site.data.publications | where: "number", n | first %}
-        <article class="paper-card">
-          <span class="research-paper-journal">{{ paper.journal | escape }} · {{ paper.year }}</span>
-          <h3>{{ paper.highlight | escape }}</h3>
-          <a class="text-link" href="https://doi.org/{{ paper.doi }}">Read publication ↗</a>
-        </article>
+      {% assign featured_papers = site.data.publications | where: "featured", true %}
+      {% assign years = featured_papers | map: "year" | uniq | sort | reverse %}
+      {% assign shown = 0 %}
+      {% for year in years %}
+        {% assign year_papers = featured_papers | where: "year", year | sort: "journal_if" | reverse %}
+        {% for paper in year_papers %}
+          {% if shown >= 3 %}{% break %}{% endif %}
+          {% if paper.doi and paper.doi != "" %}
+            <article class="paper-card">
+              <span class="research-paper-journal">{{ paper.journal | escape }} · {{ paper.year }}</span>
+              <h3>{{ paper.highlight | default: paper.title | escape }}</h3>
+              <a class="text-link" href="https://doi.org/{{ paper.doi }}">Read publication ↗</a>
+            </article>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        {% if shown >= 3 %}{% break %}{% endif %}
       {% endfor %}
     </div>
     <details class="research-more">

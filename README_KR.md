@@ -376,3 +376,7 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - Research 전용 반응형 CSS 및 데이터만 변경. 기존 로고, Favicon, Home, Gallery 및 다른 페이지 유지. Lighthouse workflow Research PC/모바일 추가 및 실제 공개 페이지 전체 스크린샷 PNG를 audit artifact에 저장하도록 구성. 배포/실측/스크린샷 결과는 Actions에서 확인.
 
 - Research 개편 커밋 c4e8a70, Pages #48 build/검증/deploy 성공. 공개 사이트 실제 Chrome 화면 캡처 및 이미지 로딩 확인: PC 1440×5104 px, 모바일 390×8992 px. Lighthouse v13 계열 검사 [run 48481471240](https://github.com/tyoon-lab/tyoon-lab.github.io/actions/runs/48481471240): Research PC 성능/접근성/모범사례/SEO/Agentic Browsing 모두 100; 모바일 90/100/100/100/100. 실제 캡처와 JSON은 해당 run의 lighthouse-research-desktop/mobile artifact(보존 14일). 스크린샷에서 네 주제 개념도와 논문 원본 Figure 5가 정상 표시됨. 전체 홈페이지 접근성 준수 여부를 자동 점수만으로 단정하지 않음.
+
+### 2026-12-10 — Research 최근 대표 논문 선정 기준 개선
+
+- 하단의 고정 응용 사례 3편을 최근 대표 논문 자동 선정 방식으로 전환. 기존 featured=true 후보(현재 24편) 중 출판 연도 내림차순, 같은 연도는 저장된 수치형 journal_if 내림차순으로 정렬하여 DOI가 있는 상위 3편 표시. IF 수치 자체는 표시하지 않는다. 현재 #2 Applied Catalysis B (2026), #1 Chemical Engineering Journal (2026), #7 Advanced Functional Materials (2025). 최신 JCR 수치 별도 갱신 없이 기존 데이터 사용. 영역 제목을 Recent research highlights로 조정하고 연구별 대표 논문/그림, Home, Publications 원본 데이터는 유지. 배포 후 표시 순서 확인 필요.
