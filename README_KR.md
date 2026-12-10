@@ -387,3 +387,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - 전체 89개 논문의 저장소 서지정보를 검토하고 주요 교체 후보의 공개 초록/본문 설명을 확인. 연구별 대표 논문은 핵심 연구 질문·결과의 관련성을 우선하며, 단순히 전기화학 측정이나 유사 소재를 사용했다는 이유로 선정하지 않는다. 최신 연도와 IF는 관련성이 확보된 후 고려. 본문 미확인 논문을 심층 검토했다고 주장하지 않는다.
 - Diagnostics: #23 센서 제작 및 #59 ex-situ SEI 저항 매핑 제외, #2 RRDE OER/CER 전류 분리(10.1016/j.apcatb.2025.125974), #58 미분/적분 기반 복합전극 성분별 거동 해석(10.1002/advs.201801007), #60 EQCM 기반 전해질 산화/막 변화(10.1149/2.0931805jes) 선택. 이들은 공개 진단 적용/해석 사례이며 미발표 EKF 등의 실증을 뜻하지 않는다. #58 EIS Figure 5는 계면 열화 주제로 이동(같은 논문의 방법론 및 응용 관련성은 구분).
 - Interfaces #25/39/47 및 Corrosion #7/34 유지. Electrolytes #1 PEO–LiTFSI 유지, 부식 중심 #7 중복 제거. 전해질 직접 연구에 맞지 않는 논문으로 수량을 채우지 않는다. 각 선택 논문에 해당 주제와의 연결 근거 한 줄 추가. 하단 기존 publication category는 Research Themes와 별도 분류임을 명시. Publications 데이터 및 Home은 수정하지 않음. 개편 후 화면 검증은 배포 후 확인.
+
+- PI 최종 승인: Research 개편 및 대표 논문 재선정 결과 수락. 별도 Published figure · Advanced Science (2019), Impedance evolution during cycling 카드만 삭제. 네 연구 주제 개념도, 대표 논문 및 DOI 링크(Advanced Science 논문 포함), 제목 체계, 최근 연구 성과 자동 선정은 모두 유지. 향후 논문 그림 추가는 별도 선정 후 검토.

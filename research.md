@@ -59,14 +59,6 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
           <figcaption>{{ theme.caption }}</figcaption>
         </figure>
       </div>
-      {% if theme.slug == "interfaces" %}
-      <div class="research-published">
-        <a href="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" aria-label="View full published impedance figure" target="_blank" rel="noopener">
-          <img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" alt="Published Nyquist plots of coated and uncoated graphite-silicon electrodes at the first, twentieth and fiftieth cycles" width="360" height="517" loading="lazy">
-        </a>
-        <div><span class="research-paper-journal">Published figure · Advanced Science, 2019</span><h4>Impedance evolution during cycling</h4><p>Electrochemical impedance measurements compare coated and uncoated graphite–silicon composite electrodes at successive cycles, connecting the signal evolution with interfacial degradation.</p><p class="research-credit">Figure 5, Son et al., Adv. Sci. 6, 1801007 (2019). Reproduced without modification under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6364491/#fig5">Original article and figure</a>.</p></div>
-      </div>
-      {% endif %}
     </section>
     {% endfor %}
   </div>
