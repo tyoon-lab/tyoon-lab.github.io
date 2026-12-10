@@ -1,0 +1,35 @@
+- slug: diagnostics
+  number: "01"
+  title: "Advanced Electrochemical Diagnostics"
+  description: "Electrochemical signals contain information about reaction kinetics, transport and hidden interfacial states. We develop methods to extract physically meaningful descriptors and investigate how they can support diagnosis and performance prediction."
+  tags: ["EIS / DRT","PITT / GITT","QCM / RRDE","Electrochemical modeling"]
+  papers: [58, 23, 59]
+  image: "/assets/images/research/diagnostics.svg"
+  caption: "Illustrative signal-to-information pathway; curves are schematic, not experimental data."
+
+- slug: interfaces
+  number: "02"
+  title: "Electrochemical Interfaces and Degradation"
+  description: "Interfacial side reactions, SEI/CEI evolution, concentration gradients and mechanical damage can limit electrode utilization and lifetime. We combine electrochemical analysis and materials characterization to investigate how these processes develop."
+  tags: ["SEI / CEI","Fracture","Transport limitations"]
+  papers: [25, 39, 47]
+  image: "/assets/images/research/interfaces.svg"
+  caption: "Conceptual illustration of coupled interfacial film growth and particle fracture."
+
+- slug: corrosion
+  number: "03"
+  title: "Corrosion in Energy Materials"
+  description: "We examine corrosion, passivation failure and current-collector degradation in liquid and solid-state battery environments, with emphasis on the chemistry and electrochemical conditions that control interfacial stability."
+  tags: ["Cu corrosion","Al passivation","Sulfide electrolytes"]
+  papers: [7, 34]
+  image: "/assets/images/research/corrosion.svg"
+  caption: "Conceptual illustration of current-collector degradation at an electrolyte interface."
+
+- slug: electrolytes
+  number: "04"
+  title: "Solid-State and Polymer Electrolytes"
+  description: "We investigate how electrolyte composition, coordination structure and ion transport influence electrochemical stability. Our research connects molecular and interfacial properties with electrolyte behavior in energy-storage systems."
+  tags: ["Polymer electrolytes","Sulfide electrolytes","Ion transport"]
+  papers: [1, 7]
+  image: "/assets/images/research/electrolytes.svg"
+  caption: "Conceptual illustration of ion coordination, transport and electrolyte interfaces."

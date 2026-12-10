@@ -5,88 +5,97 @@ nav: research
 permalink: /research/
 description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics, interfacial degradation, corrosion, and solid-state and polymer electrolytes."
 ---
-<section class="page-hero">
+<section class="page-hero research-hero">
   <div class="container">
     <span class="section-kicker">Research</span>
     <h1>Electrochemical signals as windows into hidden states and mechanisms</h1>
     <p>Yoon Lab develops quantitative approaches to understand how interfaces, transport limitations, side reactions, degradation, and corrosion determine the performance and lifetime of electrochemical energy systems.</p>
   </div>
 </section>
-
-<section class="section">
+<section class="section research-overview">
   <div class="container">
-    <div class="grid-2">
-      {% for theme in site.data.research %}
-      <article class="theme-card">
-        <div class="theme-icon">{% include icon.html name=theme.icon %}</div>
+    <span class="section-kicker">Our approach</span>
+    <h2 class="section-title">From signals to mechanisms</h2>
+    <p class="section-lead">Electrochemical measurements provide a route to information about hidden processes. The aim is to connect that information with diagnosis and, ultimately, performance prediction.</p>
+    <div class="research-flow" aria-label="Research approach">
+      <article><span>01 · MEASURE</span><h3>Signals</h3><p>EIS, PITT/GITT, QCM, RRDE and complementary characterization</p></article>
+      <article><span>02 · EXTRACT</span><h3>Reaction information</h3><p>Characteristic times, contributions, rates, transport and resistance</p></article>
+      <article><span>03 · INTERPRET</span><h3>Mechanisms</h3><p>Interfaces, side reactions, degradation and physical limitations</p></article>
+      <article><span>04 · APPLY</span><h3>Diagnosis &amp; prediction</h3><p>Understand system states and investigate links to performance</p></article>
+    </div>
+    <nav class="research-jump" aria-label="Research themes">
+      {% for theme in site.data.research_visual %}<a href="#{{ theme.slug }}">{{ theme.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+<section class="section alt research-themes-visual">
+  <div class="container">
+    <span class="section-kicker">Research directions</span>
+    <h2 class="section-title">Research themes and selected studies</h2>
+    {% for theme in site.data.research_visual %}
+    <section class="research-feature" id="{{ theme.slug }}">
+      <div class="research-feature-head"><span class="research-feature-number">{{ theme.number }}</span><h3>{{ theme.title }}</h3></div>
+      <div class="research-feature-grid">
         <div>
-          <h3>{{ theme.title }}</h3>
-          <p>{{ theme.description }}</p>
+          <p class="research-feature-description">{{ theme.description }}</p>
+          <div class="research-tags">{% for tag in theme.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+          <h4 class="research-paper-label">Selected publications</h4>
+          <div class="research-selected">
+            {% for number in theme.papers %}
+            {% assign paper = site.data.publications | where: "number", number | first %}
+            {% if paper %}
+            <article>
+              <span class="research-paper-journal">{{ paper.journal | escape }} · {{ paper.year }}</span>
+              <a href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }} <span aria-hidden="true">↗</span></a>
+            </article>
+            {% endif %}
+            {% endfor %}
+          </div>
         </div>
-      </article>
+        <figure class="research-visual">
+          <img src="{{ theme.image | relative_url }}" alt="{{ theme.caption | escape }}" width="600" height="330" loading="lazy">
+          <figcaption>{{ theme.caption }}</figcaption>
+        </figure>
+      </div>
+      {% if theme.slug == "diagnostics" %}
+      <div class="research-published">
+        <a href="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" aria-label="View full published impedance figure" target="_blank" rel="noopener">
+          <img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" alt="Published Nyquist plots of coated and uncoated graphite-silicon electrodes at the first, twentieth and fiftieth cycles" width="360" height="517" loading="lazy">
+        </a>
+        <div><span class="research-paper-journal">Published figure · Advanced Science, 2019</span><h4>Impedance evolution during cycling</h4><p>Electrochemical impedance measurements compare coated and uncoated graphite–silicon composite electrodes at successive cycles, connecting the signal evolution with interfacial degradation.</p><p class="research-credit">Figure 5, Son et al., Adv. Sci. 6, 1801007 (2019). Reproduced without modification under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6364491/#fig5">Original article and figure</a>.</p></div>
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+<section class="section research-applications">
+  <div class="container">
+    <span class="section-kicker">Applications</span>
+    <h2 class="section-title">Energy materials and electrochemical devices</h2>
+    <p class="section-lead">The research connects fundamental electrochemistry with energy storage, electrolysis and sensing. The following published studies illustrate the breadth of these applications.</p>
+    <div class="research-application-grid">
+      {% assign ids = "2,6,23" | split: "," %}
+      {% for id in ids %}
+        {% assign n = id | plus: 0 %}
+        {% assign paper = site.data.publications | where: "number", n | first %}
+        <article class="paper-card">
+          <span class="research-paper-journal">{{ paper.journal | escape }} · {{ paper.year }}</span>
+          <h3>{{ paper.highlight | escape }}</h3>
+          <a class="text-link" href="https://doi.org/{{ paper.doi }}">Read publication ↗</a>
+        </article>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="container">
-    <span class="section-kicker">Approach</span>
-    <h2 class="section-title">From measured signals to mechanistic parameters</h2>
-    <p class="section-lead">Our work translates electrochemical measurements into physically meaningful descriptors of reaction kinetics, interfacial resistance, transport limitation, corrosion susceptibility, and degradation mode.</p>
-    <div class="approach-grid">
-      <article class="paper-card">
-        <h3>Signal acquisition</h3>
-        <p>EIS, DRT, PITT/GITT, chronoamperometry, QCM, RRDE, and operando or post-mortem materials characterization.</p>
-      </article>
-      <article class="paper-card">
-        <h3>Parameter extraction</h3>
-        <p>Time constants, interfacial resistance, reaction rates, diffusion and transport descriptors, mass response, and corrosion susceptibility.</p>
-      </article>
-      <article class="paper-card">
-        <h3>Mechanistic interpretation</h3>
-        <p>Physics-informed modeling, kinetic decoupling, degradation mapping, and inverse identification of hidden system states.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <span class="section-kicker">Evidence</span>
-    <h2 class="section-title">Representative publications linked to each research theme</h2>
-    <p class="section-lead">Selected papers are shown here to connect the research themes with concrete publications. The complete list is available on the Publications page.</p>
-
-    <div class="research-publication-list">
+    <details class="research-more">
+      <summary>More representative publications by theme</summary>
       {% for theme in site.data.publication_themes %}
-      <section class="research-publication-block">
-        <div class="research-publication-head">
-          <h3>{{ theme.title }}</h3>
-          <p>{{ theme.description }}</p>
-        </div>
-
-        <div class="research-paper-list">
-          {% assign theme_pubs = site.data.publications | where: "category", theme.slug | where: "research_featured", true | sort: "featured_order" %}
-          {% for paper in theme_pubs %}
-          <article class="research-paper-item">
-            <span>{{ paper.year }}</span>
-            <div>
-              <h4>
-                {% if paper.doi and paper.doi != "" %}
-                <a href="https://doi.org/{{ paper.doi }}" target="_blank" rel="noopener">{{ paper.title }}</a>
-                {% elsif paper.link and paper.link != "" %}
-                <a href="{{ paper.link }}" target="_blank" rel="noopener">{{ paper.title }}</a>
-                {% else %}
-                {{ paper.title }}
-                {% endif %}
-              </h4>
-              <p>{{ paper.journal }}</p>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
-      </section>
+      <h3>{{ theme.title }}</h3>
+      <ul>
+        {% assign theme_pubs = site.data.publications | where: "category", theme.slug | where: "research_featured", true | sort: "featured_order" %}
+        {% for paper in theme_pubs %}<li><a class="text-link" href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a> · {{ paper.journal | escape }}, {{ paper.year }}</li>{% endfor %}
+      </ul>
       {% endfor %}
-    </div>
+    </details>
+    <a class="btn primary" href="{{ '/publications/' | relative_url }}">View full publication list →</a>
   </div>
 </section>

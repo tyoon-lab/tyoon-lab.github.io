@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [home, gallery]
+        page: [home, gallery, research]
         device: [desktop, mobile]
     steps:
       - uses: actions/setup-node@v4
@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           url="https://yoonlab.khu.ac.kr/"
-          if [ "$PAGE" = gallery ]; then url="${url}gallery/"; fi
+          if [ "$PAGE" != home ]; then url="${url}${PAGE}/"; fi
           mkdir -p audit
           args=()
           if [ "$DEVICE" = desktop ]; then args+=(--preset=desktop); fi
@@ -40,6 +40,30 @@ jobs:
           const r = require('./audit/report.json');
           if (r.runtimeError) throw Error(JSON.stringify(r.runtimeError));
           console.log(JSON.stringify({url:r.finalDisplayedUrl||r.finalUrl, version:r.lighthouseVersion, fetchTime:r.fetchTime, categories:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),failed:Object.fromEntries(Object.entries(r.categories).filter(([k])=>['accessibility','seo','agentic-browsing'].includes(k)).map(([k,v])=>[k,v.auditRefs.filter(x=>x.weight>0&&r.audits[x.id]?.score!==null&&r.audits[x.id]?.score<1).map(x=>({id:x.id,title:r.audits[x.id].title,score:r.audits[x.id].score,nodes:(r.audits[x.id].details?.items||[]).slice(0,12).map(i=>({selector:i.node?.selector,snippet:i.node?.snippet,explanation:i.node?.explanation}))}))]))},null,2));
+          JS
+      - name: Capture actual Research page
+        if: matrix.page == 'research'
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({channel:'chrome', headless:true,args:['--no-sandbox']});
+            const mobile = process.env.DEVICE === 'mobile';
+            const page = await browser.newPage({viewport: mobile ? {width:390,height:844} : {width:1440,height:1000},deviceScaleFactor:1});
+            await page.goto('https://yoonlab.khu.ac.kr/research/',{waitUntil:'networkidle'});
+            await page.locator('.research-feature').first().waitFor();
+            await page.locator('img').evaluateAll(imgs => imgs.forEach(img => img.loading='eager'));
+            await page.evaluate(() => Promise.all(Array.from(document.images).map(i => i.decode().catch(()=>{}))));
+            const failed = await page.locator('main img').evaluateAll(imgs=>imgs.filter(i=>!i.naturalWidth).map(i=>i.src));
+            console.log(JSON.stringify({sections:await page.locator('.research-feature').count(),failedImages:failed,viewport:page.viewportSize()}));
+            if(failed.length) throw Error('Research images failed to load: '+failed.join(', '));
+            await page.screenshot({path:'audit/research-'+process.env.DEVICE+'.png',fullPage:true,animations:'disabled'});
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
           JS
       - name: Upload Lighthouse report
         if: always()
