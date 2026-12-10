@@ -1,3 +1,21 @@
+- date: "2026-11"
+  display_date: "2026.11"
+  category: "Award"
+  title: "Congratulations to Uihyeon Lee on receiving a poster presentation award"
+  summary: "Uihyeon Lee received an Excellence Award for his poster presentation at the Undergraduate Research Symposium. Congratulations!"
+
+- date: "2026-11"
+  display_date: "2026.11"
+  category: "Conference"
+  title: "Yoon Lab attended the 2026 KECS Fall Meeting"
+  summary: "Yunju Kang presented her research at the Fall Meeting of the Korean Electrochemical Society."
+
+- date: "2026-10"
+  display_date: "2026.10"
+  category: "Conference"
+  title: "Yoon Lab attended the 2026 KSIEC Fall Meeting"
+  summary: "Seonghyeon Park presented his research at the Fall Meeting of the Korean Society of Industrial and Engineering Chemistry."
+
 - date: "2026-07-14"
   display_date: "2026.07"
   category: "Website"
@@ -48,14 +66,14 @@
   display_date: "2025.11"
   category: "Conference"
   title: "Yoon Lab attended KECS Fall Meeting"
-  summary: "Yoon Lab members participated in the Fall meeting of the Korean Electrochemical Society."
+  summary: "Yoon Lab members participated in the Fall meeting of the Korean Electrochemical Society, where Suhyeon Kim presented her research."
   link: ""
 
 - date: "2025-11-01"
   display_date: "2025.11"
   category: "Conference"
   title: "Yoon Lab attended KSIEC Fall Meeting"
-  summary: "Yoon Lab members participated in the Fall meeting of the Korean Society of Industrial and Engineering Chemistry."
+  summary: "Yoon Lab members participated in the Fall meeting of the Korean Society of Industrial and Engineering Chemistry, where Suhyeon Kim presented her research."
   link: ""
 
 - date: "2025-05-10"
