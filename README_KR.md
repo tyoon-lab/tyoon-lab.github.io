@@ -364,3 +364,7 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 ### 2026-12-10 — Gallery 사진 선별
 
 - PI 요청으로 2026년 5월 Teacher's Day group photo 및 Lab dinner 사진 2장을 Gallery 목록과 현재 공개 이미지 파일에서 제외. 2025년 Teacher's Day group photo, 2026년 Teacher's Day photo booth 및 나머지 사진은 유지. 총 22개 항목. Home 최신 3장과 News는 변경 없음. Git 이력에는 이전 파일이 남아 있을 수 있으며 이력 재작성은 하지 않음.
+
+### 2026-12-10 — Home 사진 카드 높이 복원
+
+- 세로형 신규 사진 추가 후 Home 사진 카드가 이미지 고유 높이에 따라 지나치게 늘어나는 문제 확인(사용자 제공 화면). 기존 최소 높이 310px(PC/태블릿), 255px(모바일)를 실제 고정 높이로 전환하고 이미지 absolute 배치 및 object-fit: cover로 원본 비율이 카드 높이에 영향을 주지 않게 수정. 기존 3열/2열/1열 반응형 구조, 최신 사진 3개, 이미지 오버레이, 캡션 및 Gallery 원본 비율/확대 기능 유지. Gallery 데이터 22개 변경 없음. CSS와 운영 기록만 수정. 실제 배포 화면과 Lighthouse는 배포 후 확인.
