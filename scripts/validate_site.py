@@ -38,9 +38,10 @@ class Page(HTMLParser):
         if tag == "img": self.images.append(a)
         if tag == "title": self.seo["title"].append(self.in_head)
         if tag == "meta":
-            k = a.get("name") or a.get("property")
-            if k in ("description", "og:title", "og:description", "og:url"):
-                self.seo[k].append((self.in_head, a.get("content")))
+            # jekyll-seo-tag 2.9.1 emits twitter:description and og:description on one tag.
+            for k in {a.get("name"), a.get("property")}:
+                if k in ("description", "og:title", "og:description", "og:url"):
+                    self.seo[k].append((self.in_head, a.get("content")))
         if tag == "link" and a.get("rel") == "canonical":
             self.seo["canonical"].append((self.in_head, a.get("href")))
     def handle_endtag(self, tag):

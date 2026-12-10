@@ -342,3 +342,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - Research 검토: 기존 4개 주제는 정체성과 일치. 장기적으로 진단 외 성능 예측, 시간상수/기여량 표현, 실험 설계 및 수전해·전기변색·센서 적용 사례의 비중을 검토할 수 있다. PI 지시에 따라 Research 본문 및 연구 데이터 변경 없음. SEO 승인에 따른 검색 설명문만 별도 보완.
 - 기존 favicon.svg(YL)와 현재 헤더 logo-yoonlab-mark.png를 비교 안내. favicon 교체는 PI 확인 전 보류.
 - SEO 페이지별 description 보완, 접근성 개선(건너뛰기 링크, 키보드 포커스, 장식 이미지 대체 텍스트, SVG 접근성 이름, Gallery dialog, 모션 감소 설정), 자동 검증 scripts/validate_site.py 추가. Jekyll 빌드 후 배포 전에 8개 페이지 head SEO/active nav, sitemap, 로컬 링크/이미지, YAML, DOI·제목 중복과 빈 구성원 항목을 점검. 외부 DOI 도달성, 검색 색인, 실제 브라우저 화면/Lighthouse 수동 검증은 별도. 이번 변경 후 Actions 및 화면 검증은 커밋 이후 확인.
+
+- 검증 workflow #40: Jekyll build 성공, 자동 검사에서 og:description 오탐으로 배포 차단. jekyll-seo-tag 2.9.1 실제 템플릿은 name="twitter:description"과 property="og:description"을 동일 태그에 넣으므로 두 속성을 각각 읽도록 파서를 수정했다. SEO 검증 기준은 완화하지 않았다.
