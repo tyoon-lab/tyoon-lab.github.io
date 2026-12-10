@@ -325,3 +325,10 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - 정적 소스 검증: SEO 호출 위치 1개, 8개 nav 활성 조건 및 두 페이지 front matter 확인. 수정 후 Jekyll 빌드, 배포 HTML 및 모바일 화면 검증은 아직 수행하지 않았다.
 - sitemap.xml은 이번 외부 조회 도구에서 직접 읽지 못했다. 실제 sitemap 상태나 Google 색인 상태를 실패로 단정하지 않는다.
 - Spring 2027 모집 공지 상태와 2026년 이후 Gallery 사진은 PI 확인 후 업데이트한다. 공개 모집 여부와 신규 콘텐츠를 추정하여 변경하지 않는다.
+
+### 2026-12-10 — News 및 사진 갱신
+
+- SEO/navigation 수정 커밋 229f0e8의 Pages workflow #37 완료 및 success 확인. 공개 Home/People 페이지 접속 및 제목 확인; 외부 조회는 HTML 원문 head의 모든 태그를 제공하지 않아 canonical, Open Graph, 중복 태그와 aria-current의 최종 실측은 미완료. Sitemap 직접 조회와 Search Console 색인 확인도 미완료.
+- 첨부 사진 12장(2025.11~2026.11) 검토. News에는 2026.11 학부연구생 학술제 포스터 발표 우수상, 2026.11 KECS 강윤주 발표, 2026.10 KSIEC 박성현 발표 추가; 2025.11 두 학회의 김수현 발표 기록 보완. 날짜는 확인된 연월만 사용. News 커밋 c985843.
+- Gallery 신규 12장 및 기존 12장 보존용 YAML과 웹 최적화 JPG(긴 변 최대 1800 px, EXIF 미포함)를 별도 적용 ZIP으로 준비. 첨부 바이너리를 GitHub에 직접 전송할 수 없는 연결 제약으로 아직 Gallery에는 미반영. 이미지 파일과 gallery.yml을 함께 적용하여 깨진 이미지가 발생하지 않도록 한다. Home의 첫 3개 사진은 Gallery 순서에 연동된다.
+- People의 undergraduate_students가 빈 배열이 아니라 null 항목 1개인 배열이라 실제 페이지에 빈 Undergraduate Researchers 카드가 표시됨. 다음 유지보수 제안: 빈 배열 []로 수정. 모집 공지 현행화, 졸업생 소속 확인, 세로 사진 잘림/원본 보기, Home 대표 사진 선택, SEO/접근성 및 최신 논문 검토는 별도 제안 사항이며 임의 변경하지 않음.
