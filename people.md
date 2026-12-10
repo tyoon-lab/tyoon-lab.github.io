@@ -1,6 +1,7 @@
 ---
 layout: default
 title: People
+nav: people
 permalink: /people/
 ---
 

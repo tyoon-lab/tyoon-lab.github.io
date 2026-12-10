@@ -264,7 +264,7 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - 사용자가 sitemap.xml에서 8개 공식 URL(모든 메뉴 페이지)을 확인했고 Search Console 소유권 인증과 sitemap 제출 완료를 보고했다.
 - Search Console: https://search.google.com/search-console/ ; URL-prefix property https://yoonlab.khu.ac.kr/ ; sitemap.xml 제출.
 - 학과 홈페이지와 Google Scholar 링크도 연결했다고 보고했다.
-- Google Sites 이전 안내를 권장했다. 아래 문구와 버튼을 기존 사이트 최상단 또는 공지 영역에 넣는다. 실제 게시 여부는 미확인.
+- Google Sites 이전 안내를 권장했다. 아래 문구와 버튼을 기존 사이트 최상단 또는 공지 영역에 넣는다. 2026-12-10 공개 Google Sites에서 이전 공지 및 Visit New Website 버튼 게시를 확인했다.
 
 > Yoon Lab has moved to a new official website.  
 > New website: https://yoonlab.khu.ac.kr  
@@ -288,9 +288,9 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 기준 사용자가 제공한 Lighthouse Desktop 화면: Performance 100, Accessibility 90, Best Practices 100, SEO 100, Agentic Browsing 1/2 (Accessibility tree is not well-formed). 이는 당시 측정 결과이며 전체 사이트나 현재 성능 보증이 아니다. Agentic Browsing의 실패 상세 요소는 확인되지 않았다. 추후 Lighthouse 상세 항목을 펼쳐 실제 실패 요소를 확인하고, semantic HTML, 접근성 이름, SVG, heading, 대비 등을 검증한다.
 
 이번 문서화 중 실제 소스에서 발견한 사항 (문서 갱신 외 별도 수정은 하지 않음):
-- `{% seo %}`가 _includes/header.html의 body 쪽에 들어가 있고, _layouts/default.html의 실제 head에는 수동 title/description이 있다. SEO 태그를 실제 head로 옮기면서 title/description 중복을 제거하는 후속 수정이 필요하다. 배포 HTML의 canonical, meta description, Open Graph 등을 확인할 것.
+- SEO: 2026-12-10 유지보수에서 `{% seo %}`를 _includes/header.html에서 _layouts/default.html의 실제 head로 옮기고 수동 title/description을 제거했다. 소스 검토 완료; 배포 HTML의 canonical, meta description, Open Graph 및 title 단일 출력 확인은 후속 검증 사항이다.
 - favicon은 현재 _layouts/default.html에서 기존 YL 문자가 들어간 favicon.svg를 연결한다. 헤더 새 로고와 favicon을 동일하게 가져갈지 판단할 것(작은 아이콘에는 단순화된 심볼이 적합할 수 있다).
-- People과 Contact의 front matter에 nav 값이 없다. header active 표시를 필요한 경우 정리한다.
+- Navigation: 2026-12-10 유지보수에서 People과 Contact의 front matter에 nav 값을 추가하고 8개 메뉴의 활성 링크에 aria-current="page"를 지정했다. 실제 렌더링 검증은 후속 사항이다.
 - _config.yml의 lab.current_site는 이전 Google Sites 주소를 담고 있다. 레거시 주소로 쓰이는지 실제 사용처를 확인 후 필요한 경우 명칭/값을 정리한다.
 - style.css는 d1fd0a3f에서 통합 작업이 이루어졌으나 그 이후 추가 규칙이 있다. 화면 회귀 검증 없이 대규모 정리를 하지 않는다.
 
@@ -316,4 +316,12 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 
 리뉴얼의 실제 결과물은 위에 명시한 기존 main 소스와 Git commit 이력에 보존되어 있다. 과거 대화에서 제공된 중간 ZIP/스크린샷 전체를 이번 갱신에서 재수집하거나 다시 업로드하지 않았다. 승인된 결정과 시행착오를 문서에 통합했고, 과거 파일을 복원하여 현재 배포 소스를 덮어쓰지 않았다.
 
-운영 우선순위: SEO 태그 위치 정정 및 검증, 기존 Google Sites 이전 공지 게시 여부, Search Console 색인 상태, favicon/접근성 확인, 구성원 및 논문 업데이트. 홈페이지를 다시 디자인하는 것은 우선순위가 아니다.
+운영 우선순위: SEO 수정 배포 검증, Search Console 색인 상태, favicon/접근성 확인, 구성원 및 논문 업데이트. 홈페이지를 다시 디자인하는 것은 우선순위가 아니다.
+
+## 13. 운영 기록 — 2026-12-10
+
+- 인계 커밋 9c917f0의 Pages workflow #36 성공 및 공식 Home 접근 확인. 기존 Google Sites 이전 공지와 버튼 확인.
+- SEO 태그 head 이동, 수동 title/description 제거 및 People/Contact 활성 메뉴와 aria-current 보완. 디자인/CSS/연구 문구/데이터 변경 없음.
+- 정적 소스 검증: SEO 호출 위치 1개, 8개 nav 활성 조건 및 두 페이지 front matter 확인. 수정 후 Jekyll 빌드, 배포 HTML 및 모바일 화면 검증은 아직 수행하지 않았다.
+- sitemap.xml은 이번 외부 조회 도구에서 직접 읽지 못했다. 실제 sitemap 상태나 Google 색인 상태를 실패로 단정하지 않는다.
+- Spring 2027 모집 공지 상태와 2026년 이후 Gallery 사진은 PI 확인 후 업데이트한다. 공개 모집 여부와 신규 콘텐츠를 추정하여 변경하지 않는다.
