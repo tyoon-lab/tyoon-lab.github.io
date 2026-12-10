@@ -354,3 +354,9 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 
 - Lighthouse 실측 완료: [run 48479268371](https://github.com/tyoon-lab/tyoon-lab.github.io/actions/runs/48479268371), v13.8.0, 2026-12-10 14:24 KST. 성능/접근성/모범사례/SEO/Agentic Browsing: Home desktop 100/96/100/100/100, Home mobile 88/95/100/100/100, Gallery desktop 100/95/100/100/100, Gallery mobile 86/95/100/100/100. 접근성 감점은 밝은 배경 위 금색 텍스트(#c99a2e, 대비 2.42–2.57:1, 요구 4.5:1)에서 확인. 변경 제안만 기록하고 색상은 이번 점검에서 변경하지 않았다. Agentic Browsing은 해당 4회 검사 모두 100. 사진 신규 업로드 전 상태에서 측정했으므로 업로드 후 모바일 성능 재측정 권장.
 - 공개 HTML 실측: 공식 8개 URL HTTP 200, title/description/og:title/og:description/canonical/og:url 각각 head 내부에서 1회 확인, canonical 및 og:url 공식 URL 일치, description 8종 고유, Fall 2027 Home/News/Join 확인. robots.txt 전체 허용 및 sitemap 연결 정상. sitemap.xml HTTP 200, 8개 정식 URL 모두 포함하나 Publications 중복 1건, Research 중복 2건 및 Google 인증 파일 1건 추가 포함(총 12개 loc); 향후 중복 정리 검토, 인증 파일 삭제 금지. Search Console 계정 URL 검사/색인 통계는 접근 권한 없어 확인하지 못함. 공개 검색 결과 Home 발견은 Google 전체 색인 확인을 대체하지 않음.
+
+### 2026-12-10 — 밝은 배경 금색 텍스트 대비 개선
+
+- PI 승인에 따라 기존 브랜드 금색 #c99a2e 및 어두운 배경, 로고, favicon, 장식선/아이콘은 유지하고 밝은 배경 위 작은 금색 텍스트만 #89671d(일반 밝은 배경) 및 #805e18(연한 금색 배경)로 조정. WCAG 대비 계산: #89671d는 흰색 5.22:1, 크림 4.92:1, 회색 4.91:1; #805e18은 연한 금색 #f7ecd0 대비 5.06:1. 기존 약 2.42–2.57:1 대비 개선. 밝은 배경에서의 금색 링크 hover도 해당 텍스트 토큰 사용.
+- 최신 main에서 Gallery 신규 사진 반영(총 24개 데이터 항목) 확인. 이번 작업에서는 사진/연구 내용/레이아웃 변경 없음.
+- Lighthouse workflow는 배포 성공 이후 자동 실행되도록 조정하여 이전 배포본을 측정하는 경쟁 조건을 줄임. 수동 실행도 유지. 이번 색상 변경의 배포 및 실제 측정 결과는 Actions에서 확인.
