@@ -340,7 +340,14 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - Gallery와 Home 사진은 날짜 내림차순 유지, Home은 실제 사진이 있는 최신 3개. Gallery 카드에서 원본 비율을 유지하고 클릭 시 전체 사진을 확대, 이전/다음 및 키보드·Esc 조작 가능. Home의 대표 썸네일은 기존 디자인 유지. 별도 사진 업로드 ZIP은 아직 미적용이면 이미지와 gallery.yml을 함께 반영한다.
 - 논문 데이터 89편, DOI 누락 0, DOI/제목 중복 0 (저장소 정적 확인). 외부 최신 논문 검색에서 추가할 확정 논문을 식별하지 못했으므로 공개 목록은 변경하지 않았다. DOI별 외부 응답과 서지정보 전체 대조는 아직 미완료.
 - Research 검토: 기존 4개 주제는 정체성과 일치. 장기적으로 진단 외 성능 예측, 시간상수/기여량 표현, 실험 설계 및 수전해·전기변색·센서 적용 사례의 비중을 검토할 수 있다. PI 지시에 따라 Research 본문 및 연구 데이터 변경 없음. SEO 승인에 따른 검색 설명문만 별도 보완.
-- 기존 favicon.svg(YL)와 현재 헤더 logo-yoonlab-mark.png를 비교 안내. favicon 교체는 PI 확인 전 보류.
+- 기존 favicon.svg(YL)와 현재 헤더 logo-yoonlab-mark.png를 비교 안내. PI 최종 결정: 기존 YL favicon 유지; 교체하지 않는다.
 - SEO 페이지별 description 보완, 접근성 개선(건너뛰기 링크, 키보드 포커스, 장식 이미지 대체 텍스트, SVG 접근성 이름, Gallery dialog, 모션 감소 설정), 자동 검증 scripts/validate_site.py 추가. Jekyll 빌드 후 배포 전에 8개 페이지 head SEO/active nav, sitemap, 로컬 링크/이미지, YAML, DOI·제목 중복과 빈 구성원 항목을 점검. 외부 DOI 도달성, 검색 색인, 실제 브라우저 화면/Lighthouse 수동 검증은 별도. 이번 변경 후 Actions 및 화면 검증은 커밋 이후 확인.
 
 - 검증 workflow #40: Jekyll build 성공, 자동 검사에서 og:description 오탐으로 배포 차단. jekyll-seo-tag 2.9.1 실제 템플릿은 name="twitter:description"과 property="og:description"을 동일 태그에 넣으므로 두 속성을 각각 읽도록 파서를 수정했다. SEO 검증 기준은 완화하지 않았다.
+
+### 2026-12-10 — 운영 후속 점검
+
+- PI 결정: 기존 favicon.svg(YL)는 변경하지 않는다.
+- 사진 업로드: Gallery 업데이트 ZIP을 최신 main으로 Pull한 로컬 저장소 루트에 풀어 _data/gallery.yml 및 JPG 12장을 함께 커밋하고 Push한다. 기존 사진 삭제 금지. 별도 작업 파일은 현재 저장소에 아직 업로드되지 않았다.
+- workflow #41의 build/자동 검증/deploy 성공 확인. 공개 검색에서 공식 Home 결과 확인(수집된 이전 버전); Google의 개별 URL 색인 여부는 Search Console URL 검사 필요.
+- 공개 사이트 Lighthouse 재측정용 별도 workflow 추가(홈 및 Gallery, 데스크톱/모바일, 수동 재실행 가능). Lighthouse 원본 JSON은 14일 보존하며 점수/실패 항목은 로그에 기록. 공개 HTML head·sitemap·robots.txt 확인도 별도 실행한다. 배포에 영향 없는 진단 workflow이며 결과는 실행 로그를 확인한다.

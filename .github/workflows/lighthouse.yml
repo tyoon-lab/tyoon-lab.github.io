@@ -1,0 +1,89 @@
+name: Audit live site with Lighthouse
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lighthouse.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, gallery]
+        device: [desktop, mobile]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure live website
+        env:
+          PAGE: ${{ matrix.page }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          url="https://yoonlab.khu.ac.kr/"
+          if [ "$PAGE" = gallery ]; then url="${url}gallery/"; fi
+          mkdir -p audit
+          args=()
+          if [ "$DEVICE" = desktop ]; then args+=(--preset=desktop); fi
+          npx --yes lighthouse@13 "$url" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path=audit/report.json --quiet
+          node - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
+          const r = require('./audit/report.json');
+          if (r.runtimeError) throw Error(JSON.stringify(r.runtimeError));
+          console.log(JSON.stringify({url:r.finalDisplayedUrl||r.finalUrl, version:r.lighthouseVersion, fetchTime:r.fetchTime, categories:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),failed:Object.fromEntries(Object.entries(r.categories).filter(([k])=>['accessibility','seo','agentic-browsing'].includes(k)).map(([k,v])=>[k,v.auditRefs.filter(x=>x.weight>0&&r.audits[x.id]?.score!==null&&r.audits[x.id]?.score<1).map(x=>({id:x.id,title:r.audits[x.id].title,score:r.audits[x.id].score,nodes:(r.audits[x.id].details?.items||[]).slice(0,12).map(i=>({selector:i.node?.selector,snippet:i.node?.snippet,explanation:i.node?.explanation}))}))]))},null,2));
+          JS
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
+          path: audit/
+          retention-days: 14
+  live-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public pages and sitemap
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          from urllib.request import urlopen, Request
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          import json
+          base = 'https://yoonlab.khu.ac.kr/'
+          routes = ['', 'research/', 'people/', 'publications/', 'news/', 'gallery/', 'join/', 'contact/']
+          def fetch(url):
+              with urlopen(Request(url, headers={'User-Agent':'YoonLab-maintenance/1.0','Cache-Control':'no-cache'}), timeout=25) as r:
+                  return r.status, r.read().decode('utf-8'), r.url
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_head=False
+                  self.tags={}
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='head': self.in_head=True
+                  if t=='title': self.tags.setdefault('title',[]).append(self.in_head)
+                  if t=='meta':
+                      for k in {a.get('name'),a.get('property')}:
+                          if k in {'description','og:description','og:title','og:url','robots'}: self.tags.setdefault(k,[]).append([self.in_head,a.get('content')])
+                  if t=='link' and a.get('rel')=='canonical': self.tags.setdefault('canonical',[]).append([self.in_head,a.get('href')])
+              def handle_endtag(self,t):
+                  if t=='head': self.in_head=False
+          for route in routes:
+              status,html,final=fetch(base+route)
+              p=Head(); p.feed(html)
+              print(json.dumps({'route':'/'+route,'status':status,'final':final,'tags':p.tags,'fall2027':'Fall 2027' in html},ensure_ascii=False))
+          status,xml,final=fetch(base+'sitemap.xml')
+          urls=[x.text for x in ET.fromstring(xml).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          print(json.dumps({'sitemap_status':status,'urls':urls,'missing':[base+r for r in routes if base+r not in urls]}))
+          print('robots.txt:',fetch(base+'robots.txt')[1])
+          PY
