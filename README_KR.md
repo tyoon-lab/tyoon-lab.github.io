@@ -374,3 +374,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - PI 승인에 따라 기존 네 연구 주제를 유지하고 상단에 측정→정보→기전→진단·예측 흐름을 배치. 예측은 연구 목표로 표현하고 미발표 결과/수치/신규 방법의 검증 주장은 넣지 않음. Home 연구 주제 데이터 및 Publications 원본은 유지. 연구 소개와 그림, DOI 연결 대표 논문을 하나의 카드로 통합; 기존 대표 논문은 하단 펼치기 목록으로 보존. 별도 응용 사례는 공개된 수전해/수퍼커패시터/센서 논문으로 구성.
 - 자체 SVG 개념도 4개(실험 결과 아님을 명시), 공개 논문 실제 Figure 5(Adv. Sci. 2019, 1801007, Son et al., CC BY 4.0, PMC 원본 이미지 연결) 1개 추가. 타 출판사 그림은 재사용 허가 미확인으로 복제하지 않음. 외부 이미지의 가용성은 배포 후 실제 브라우저에서 확인. 원 논문/라이선스 링크 제공.
 - Research 전용 반응형 CSS 및 데이터만 변경. 기존 로고, Favicon, Home, Gallery 및 다른 페이지 유지. Lighthouse workflow Research PC/모바일 추가 및 실제 공개 페이지 전체 스크린샷 PNG를 audit artifact에 저장하도록 구성. 배포/실측/스크린샷 결과는 Actions에서 확인.
+
+- Research 개편 커밋 c4e8a70, Pages #48 build/검증/deploy 성공. 공개 사이트 실제 Chrome 화면 캡처 및 이미지 로딩 확인: PC 1440×5104 px, 모바일 390×8992 px. Lighthouse v13 계열 검사 [run 48481471240](https://github.com/tyoon-lab/tyoon-lab.github.io/actions/runs/48481471240): Research PC 성능/접근성/모범사례/SEO/Agentic Browsing 모두 100; 모바일 90/100/100/100/100. 실제 캡처와 JSON은 해당 run의 lighthouse-research-desktop/mobile artifact(보존 14일). 스크린샷에서 네 주제 개념도와 논문 원본 Figure 5가 정상 표시됨. 전체 홈페이지 접근성 준수 여부를 자동 점수만으로 단정하지 않음.
