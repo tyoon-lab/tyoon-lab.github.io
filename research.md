@@ -14,7 +14,7 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
 </section>
 <section class="section research-overview">
   <div class="container">
-    <span class="section-kicker">Our approach</span>
+    <span class="section-kicker">Research Approach</span>
     <h2 class="section-title">From signals to mechanisms</h2>
     <p class="section-lead">Electrochemical measurements provide a route to information about hidden processes. The aim is to connect that information with diagnosis and, ultimately, performance prediction.</p>
     <div class="research-flow" aria-label="Research approach">
@@ -30,7 +30,7 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
 </section>
 <section class="section alt research-themes-visual">
   <div class="container">
-    <span class="section-kicker">Research directions</span>
+    <span class="section-kicker">Research Themes</span>
     <h2 class="section-title">Research themes and selected studies</h2>
     {% for theme in site.data.research_visual %}
     <section class="research-feature" id="{{ theme.slug }}">
@@ -47,6 +47,8 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
             <article>
               <span class="research-paper-journal">{{ paper.journal | escape }} · {{ paper.year }}</span>
               <a href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }} <span aria-hidden="true">↗</span></a>
+              {% assign context = theme.paper_context[forloop.index0] %}
+              {% if context %}<p style="margin:5px 0 0;color:var(--slate-500);font-size:.86rem;line-height:1.45">{{ context | escape }}</p>{% endif %}
             </article>
             {% endif %}
             {% endfor %}
@@ -57,7 +59,7 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
           <figcaption>{{ theme.caption }}</figcaption>
         </figure>
       </div>
-      {% if theme.slug == "diagnostics" %}
+      {% if theme.slug == "interfaces" %}
       <div class="research-published">
         <a href="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" aria-label="View full published impedance figure" target="_blank" rel="noopener">
           <img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/bb6e/6364491/feb63cbdb859/ADVS-6-1801007-g005.jpg" alt="Published Nyquist plots of coated and uncoated graphite-silicon electrodes at the first, twentieth and fiftieth cycles" width="360" height="517" loading="lazy">
@@ -71,8 +73,8 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
 </section>
 <section class="section research-applications">
   <div class="container">
-    <span class="section-kicker">Recent publications</span>
-    <h2 class="section-title">Recent research highlights</h2>
+    <span class="section-kicker">Research Highlights</span>
+    <h2 class="section-title">Recent research achievements</h2>
     <p class="section-lead">Selected recent publications across our research themes.</p>
     <div class="research-application-grid">
       {% assign featured_papers = site.data.publications | where: "featured", true %}
@@ -95,7 +97,8 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
       {% endfor %}
     </div>
     <details class="research-more">
-      <summary>More representative publications by theme</summary>
+      <summary>More publications by publication category</summary>
+      <p>The broader publication categories below include sensing and energy materials in addition to the four research themes above.</p>
       {% for theme in site.data.publication_themes %}
       <h3>{{ theme.title }}</h3>
       <ul>
