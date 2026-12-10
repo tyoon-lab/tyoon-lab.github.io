@@ -3,7 +3,7 @@ layout: default
 title: Join Us
 nav: join
 permalink: /join/
-description: "Join Yoon Lab as a graduate student, undergraduate researcher, or collaborator."
+description: "Join Yoon Lab at Kyung Hee University. Graduate student recruitment for Fall 2027, undergraduate research inquiries, and research collaboration."
 ---
 
 <section class="page-hero compact-page-hero">
@@ -37,7 +37,7 @@ description: "Join Yoon Lab as a graduate student, undergraduate researcher, or 
         <div class="join-card-icon">01</div>
         <h3>Graduate students</h3>
         <p>
-          Prospective M.S., Ph.D., and integrated M.S.–Ph.D. students are encouraged to contact
+          For Fall 2027 admission, prospective M.S., Ph.D., and integrated M.S.–Ph.D. students are encouraged to contact
           the lab if they are interested in batteries, electrochemical diagnostics, degradation,
           corrosion, polymer electrolytes, or solid-state electrochemistry.
         </p>

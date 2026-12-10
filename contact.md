@@ -3,6 +3,7 @@ layout: default
 title: Contact
 nav: contact
 permalink: /contact/
+description: "Contact Yoon Lab in the Department of Chemical Engineering at Kyung Hee University, Yongin, for research collaboration and student inquiries."
 ---
 
 <section class="page-hero">
@@ -17,7 +18,7 @@ permalink: /contact/
   <div class="container">
     <div class="contact-grid">
       <article class="contact-card">
-        <h3>Address</h3>
+        <h2>Address</h2>
         <p>
           {% if site.lab.address_lines %}
             {% for line in site.lab.address_lines %}
@@ -34,7 +35,7 @@ permalink: /contact/
       </article>
 
       <article class="contact-card">
-        <h3>Email</h3>
+        <h2>Email</h2>
         <p>
           <a href="mailto:{{ site.lab.email | default: 'tyoon@khu.ac.kr' }}">{{ site.lab.email | default: 'tyoon@khu.ac.kr' }}</a>
         </p>
@@ -44,7 +45,7 @@ permalink: /contact/
       </article>
 
       <article class="contact-card">
-        <h3>Inquiries</h3>
+        <h2>Inquiries</h2>
         <p>
           Prospective graduate students, undergraduate researchers, and collaborators are welcome to contact the PI by email.
         </p>

@@ -2,7 +2,7 @@
 layout: default
 title: Home
 nav: home
-description: "Mechanistic electrochemical diagnostics for interfaces, degradation, corrosion, and transport."
+description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemical diagnostics for interfaces, degradation, corrosion, and transport."
 ---
 <section class="hero">
   <div class="hero-inner">
@@ -17,8 +17,8 @@ description: "Mechanistic electrochemical diagnostics for interfaces, degradatio
         <a class="btn secondary" href="{{ '/join/' | relative_url }}">Join Us →</a>
       </div>
     </div>
-    <div class="signal-card" aria-label="Abstract electrochemical signal illustration">
-      <svg viewBox="0 0 520 420" role="img">
+    <div class="signal-card">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Abstract electrochemical signal illustration">
         <defs>
           <linearGradient id="wave" x1="0" x2="1">
             <stop offset="0" stop-color="#d6a21e"/>
@@ -100,10 +100,13 @@ description: "Mechanistic electrochemical diagnostics for interfaces, degradatio
     </div>
 
     <div class="home-photo-grid">
-      {% for item in site.data.gallery limit:3 %}
+      {% assign latest_gallery = site.data.gallery | sort: "date" | reverse %}
+      {% assign photo_count = 0 %}
+      {% for item in latest_gallery %}
+      {% if item.image and item.image != "" and photo_count < 3 %}
       <a class="home-photo-card" href="{{ '/gallery/' | relative_url }}">
         <img src="{{ item.image | relative_url }}"
-             alt="{{ item.title }}"
+             alt=""
              loading="lazy">
         <span class="home-photo-overlay"></span>
         <span class="home-photo-copy">
@@ -111,6 +114,8 @@ description: "Mechanistic electrochemical diagnostics for interfaces, degradatio
           <strong>{{ item.title }}</strong>
         </span>
       </a>
+      {% assign photo_count = photo_count | plus: 1 %}
+      {% endif %}
       {% endfor %}
     </div>
   </div>

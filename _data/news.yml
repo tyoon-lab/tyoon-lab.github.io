@@ -36,11 +36,11 @@
   summary: "Uihyeon Lee started graduate research in Yoon Lab through the early-start graduate admission track before the regular Fall 2026 graduate semester. Welcome!"
   link: "/people/"
 
-- date: "2026-07-07"
-  display_date: "2026.07"
+- date: "2026-12-10"
+  display_date: "2026.12"
   category: "Recruiting"
-  title: "Recruiting graduate students for Spring 2027 admission"
-  summary: "Yoon Lab is recruiting motivated MS, PhD, and combined MS–PhD students for Spring 2027 admission. Students interested in electrochemical diagnostics, degradation, corrosion, solid-state and polymer electrolytes, or battery safety are encouraged to contact us."
+  title: "Recruiting graduate students for Fall 2027 admission"
+  summary: "Yoon Lab is recruiting motivated MS, PhD, and combined MS–PhD students for Fall 2027 admission. Students interested in electrochemical diagnostics, degradation, corrosion, solid-state and polymer electrolytes, or battery safety are encouraged to contact us."
   link: "/join/"
 
 - date: "2026-01-15"
@@ -48,6 +48,13 @@
   title: "Paper accepted in Applied Catalysis B: Environment and Energy"
   summary: "Our work on facet-resolved mechanistic insights into OER-selective seawater electrolysis on Co₃O₄ has been accepted. Congratulations to the authors!"
   link: ""
+
+- date: "2026-02"
+  display_date: "2026.02"
+  category: "Graduation"
+  title: "Congratulations to Suhyeon Kim on her M.S. graduation"
+  summary: "Suhyeon Kim completed her M.S. degree in February 2026. Congratulations!"
+  link: "/people/"
 
 - date: "2025-11-24"
   category: "Thesis defense"

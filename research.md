@@ -3,7 +3,7 @@ layout: default
 title: Research
 nav: research
 permalink: /research/
-description: "Research themes of Yoon Lab."
+description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics, interfacial degradation, corrosion, and solid-state and polymer electrolytes."
 ---
 <section class="page-hero">
   <div class="container">

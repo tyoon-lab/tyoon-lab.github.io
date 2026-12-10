@@ -1,7 +1,7 @@
 <header class="site-header" data-header>
   <a class="brand" href="{{ '/' | relative_url }}" aria-label="Yoon Lab home">
     <span class="brand-mark brand-logo">
-  <img src="{{ '/assets/images/logo-yoonlab-mark.png' | relative_url }}" alt="Yoon Lab logo">
+  <img src="{{ '/assets/images/logo-yoonlab-mark.png' | relative_url }}" alt="">
 </span>
     <span class="brand-text">
       <strong>YOON LAB</strong>
@@ -9,10 +9,10 @@
       <small class="brand-affiliation">Kyung Hee University</small>
     </span>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+  <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
     <span></span><span></span><span></span>
   </button>
-  <nav class="site-nav" data-nav>
+  <nav class="site-nav" data-nav id="site-navigation" aria-label="Main navigation">
     <a href="{{ '/' | relative_url }}" {% if page.nav == 'home' %}class="active" aria-current="page"{% endif %}>Home</a>
     <a href="{{ '/research/' | relative_url }}" {% if page.nav == 'research' %}class="active" aria-current="page"{% endif %}>Research</a>
     <a href="{{ '/people/' | relative_url }}" {% if page.nav == 'people' %}class="active" aria-current="page"{% endif %}>People</a>

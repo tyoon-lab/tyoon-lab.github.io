@@ -3,6 +3,7 @@ layout: default
 title: People
 nav: people
 permalink: /people/
+description: "Meet the principal investigator, graduate students, undergraduate researchers, and alumni of Yoon Lab at Kyung Hee University."
 ---
 
 <section class="page-hero compact-page-hero">
@@ -99,9 +100,9 @@ permalink: /people/
       </div>
     </div>
 
-    {% if site.data.people.undergraduate_students and site.data.people.undergraduate_students.size > 0 %}
     <div class="member-group-block">
       <h3>Undergraduate Researchers</h3>
+      {% if site.data.people.undergraduate_students and site.data.people.undergraduate_students.size > 0 %}
       <div class="people-grid compact-people-grid">
         {% for person in site.data.people.undergraduate_students %}
           <article class="person-card-v2">
@@ -119,8 +120,10 @@ permalink: /people/
           </article>
         {% endfor %}
       </div>
+      {% else %}
+      <p>For undergraduate research inquiries, please see <a class="text-link" href="{{ '/join/' | relative_url }}">Join Us</a>.</p>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
 </section>
 

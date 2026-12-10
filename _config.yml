@@ -29,6 +29,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+  - scripts
 
 plugins:
   - jekyll-seo-tag

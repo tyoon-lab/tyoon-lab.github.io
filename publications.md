@@ -3,7 +3,7 @@ layout: default
 title: Publications
 nav: publications
 permalink: /publications/
-description: "Full publication list from Yoon Lab."
+description: "Journal publications by Yoon Lab on electrochemical diagnostics, battery interfaces, corrosion, electrolytes, and energy materials."
 ---
 <section class="page-hero compact-page-hero">
   <div class="container">

@@ -60,8 +60,7 @@ graduate_students:
     photo: "/assets/images/people/uihyeon-lee.jpg"
     topic: "Battery safety, thermal-runaway diagnosis, and QCM-based diagnostics"
 
-undergraduate_students:  
-  - 
+undergraduate_students: []
 
 alumni_groups:
   - title: "Professors & Postdocs"

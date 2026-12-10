@@ -3,6 +3,7 @@ layout: default
 title: Gallery
 permalink: /gallery/
 nav: gallery
+description: "Photos from Yoon Lab at Kyung Hee University, including conference presentations, awards, graduations, and research lab activities."
 ---
 
 <section class="page-hero">
@@ -29,10 +30,13 @@ nav: gallery
     </div>
 
     <div class="gallery-grid">
-      {% for item in site.data.gallery %}
+      {% assign gallery_items = site.data.gallery | sort: "date" | reverse %}
+      {% for item in gallery_items %}
       <article class="gallery-card">
         {% if item.image and item.image != "" %}
-          <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" class="gallery-image">
+          <a class="gallery-photo-link" href="{{ item.image | relative_url }}" data-gallery-photo aria-label="View full photo: {{ item.title | escape }}" data-caption="{{ item.title | escape }} · {{ item.date | escape }}">
+            <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" class="gallery-image" loading="lazy">
+          </a>
         {% else %}
           <div class="gallery-placeholder" aria-hidden="true">
             <span>{{ item.category | default: 'Gallery' }}</span>
@@ -51,3 +55,18 @@ nav: gallery
     </div>
   </div>
 </section>
+
+<dialog class="gallery-viewer" id="gallery-viewer" aria-labelledby="gallery-viewer-caption">
+  <div class="gallery-viewer-inner">
+    <div class="gallery-viewer-top">
+      <p id="gallery-viewer-caption"></p>
+      <button type="button" data-gallery-close aria-label="Close photo viewer" autofocus>Close ×</button>
+    </div>
+    <img data-gallery-full alt="">
+    <div class="gallery-viewer-controls">
+      <button type="button" data-gallery-prev aria-label="Previous photo">← Previous</button>
+      <span data-gallery-count aria-live="polite"></span>
+      <button type="button" data-gallery-next aria-label="Next photo">Next →</button>
+    </div>
+  </div>
+</dialog>
