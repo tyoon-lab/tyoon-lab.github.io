@@ -1,75 +1,319 @@
-# Yoon Lab 홈페이지 초안 — Ruby 4 / 최신 Jekyll용
+# Yoon Lab 홈페이지 — 리뉴얼 기록 및 운영 매뉴얼
 
-이 버전은 **Ruby 4.x 또는 최신 Ruby 환경에서 로컬 미리보기**가 되도록 `github-pages` gem 대신 최신 Jekyll 4.x 계열을 사용합니다.
+최종 기록 갱신: 2026-12-10 (KST)  
+구축·리뉴얼 단계 종료, 운영·유지보수 단계로 전환.  
+이 파일은 새 작업 세션에서 먼저 읽는 인계 문서이다. 아래 내용은 리뉴얼 논의와 GitHub main의 실제 소스 및 커밋 이력을 대조하여 작성했다. 기준 소스 커밋: [8056a146](https://github.com/tyoon-lab/tyoon-lab.github.io/commit/8056a1466725d6689c5b42c60b5942da8a545e84). 이후 변경은 GitHub의 최신 파일을 우선한다.
 
-## 1. 로컬 미리보기
+## 1. START HERE — 운영 원칙
 
-압축을 푼 뒤 `yoonlab-homepage` 폴더 안에서 명령 프롬프트를 열고 아래를 실행하세요.
+- 공식 홈페이지: https://yoonlab.khu.ac.kr/
+- GitHub: https://github.com/tyoon-lab/tyoon-lab.github.io (public, main)
+- 기존 Google Sites: https://sites.google.com/khu.ac.kr/yoonlab/
+- GitHub는 배포 소스, 변경 이력, 운영 결정과 기술 기록의 기준이다. 개인/내부 자료와 원본 관리용 Excel, 대용량 작업 중간 파일은 적절한 비공개 Drive 등에서 관리한다.
+- 새 세션에서는 먼저 이 문서와 관련 실제 소스를 확인한다. 과거 채팅의 코드 조각보다 최신 main의 코드와 승인된 문구가 우선한다.
+- 이제 전체 디자인을 다시 만드는 단계가 아니다. 필요한 내용만 수정하고 기존 디자인과 기능을 유지한다. 대규모 변경은 목적과 영향 범위를 명확히 한다.
+- 작업 완료 시 실제 변경 파일, 검증 결과, 남은 문제, commit 정보를 기록한다. 실제 배포나 검색 색인 여부를 확인하지 않았다면 완료로 단정하지 않는다.
+- 공개 저장소이므로 미발표 연구 데이터, 내부 논의 원문, 성적표, 지원자 정보, 개인 연락처, 인증 정보, 서명 포함 행정 서류를 새로 저장하지 않는다. 기존 공개용 데이터라도 추가 공개에 적합한지 점검한다.
 
+## 2. 연구 정체성과 장기 학문적 방향
+
+공식 연구실명은 Electrochemical Engineering Lab (Yoon Lab).  
+장기 연구 정체성은 **Mechanistic Electrochemical Diagnostics — 기전 기반 전기화학 진단**.
+
+이 표현은 이미 독립적으로 정립된 학문 분야라고 주장하는 이름이 아니라, 연구실이 장기적으로 구축하려는 연구 방향이다. 단순히 배터리나 부식 등 응용 대상에 의해 정체성을 정의하지 않고, 전기화학적 측정으로부터 직접 관측하기 어려운 반응·수송·계면 상태를 해석하고 정량화하는 공통 질문을 중심에 둔다.
+
+연구의 공통 구조:
+- 측정: EIS/DRT, PITT/GITT, transient current, QCM, RRDE, OCP 등과 보완적 물성 분석
+- 정보 표현 및 추출: 시간상수, 반응속도, 전하량·기여 성분, 저항, 질량 변화, 수송 특성 등
+- 물리적 해석: 신호가 제공하는 정보와 모델 가정, 식별 가능성 및 해석의 한계를 검토
+- 활용: 반응 상태 및 열화 진단, 작동 조건·이력에 따른 성능 예측과 소재·소자 이해
+
+특정 분석 기법이나 특정 소재에 연구 정체성을 제한하지 않는다. 계면, 열화, 부식, 수송은 주요 연구 대상이며, 배터리·전해질·수전해·전기변색·센서 등은 연구 방법론을 발전시키고 검증하는 응용 영역이다. 진단과 예측을 장기적으로 연결하되, 아직 입증되지 않은 기능을 이미 달성한 성과처럼 소개하지 않는다.
+
+공통 언어를 논문, 강연, 연구과제, 홈페이지에 자연스럽게 축적한다. 장기적으로 대표 연구, 방법론 논문, 리뷰/Perspective, 재현 가능한 분석 도구 및 적용 사례를 통해 학문적 정체성을 공고히 하는 것이 목표이다. 논문마다 기계적으로 동일 슬로건을 반복하는 것은 목적이 아니다.
+
+## 3. 디자인 및 편집 철학
+
+- 학술 연구실로서 전문성, 가독성, 연구 정체성, 실제 성과에 근거한 설명을 우선한다.
+- Deep navy/charcoal + muted gold, 밝은 본문 배경, 일관된 여백과 타이포그래피를 유지한다.
+- Home의 Hero는 포스터처럼 제목·장식·그림이 서로 경쟁하지 않도록 한다. 장식 신호 그림은 보조적이며 실제 계측 데이터로 해석되도록 제시하지 않는다.
+- 연구실 로고는 헤더의 작은 크기에서 식별 가능한 굵은 선의 원형 심볼(v2 방향). 전체 워드마크는 큰 화면과 PPT 등에서 적합하다. 대학 소속 표기는 명확하게 유지한다.
+- 모바일은 브랜드와 가로 스크롤 가능한 내비게이션을 정돈하고, 전체 페이지 가로 넘침을 방지한다. 데스크톱의 콘텐츠 폭·여백이 모바일 수정으로 무너지지 않도록 한다.
+- People은 PI 중심으로 과도하게 치우치지 않게 대학원생 카드의 사진·크기·여백을 확보한다. 데스크톱 2열, 작은 화면 1열 방향. 사진이 없으면 이니셜/이름 기반 대체 표시를 사용한다.
+- Research에는 연구 주제와 대표 논문을 함께 제시하고, Publications는 전체 목록 중심으로 간결하게 유지한다.
+- News는 공식 연구 성과·이정표 중심, Gallery는 연구실 일상 및 사진 기록 중심으로 역할을 분리한다.
+- Join Us는 지원자에게 따뜻하고 간결하게 말한다. 최초 문의에 성적표를 요구하지 않으며, 독립적 과학 질문을 발전시키는 교육 철학을 강조한다.
+- 내용은 영어 중심. 기술 표현을 불필요하게 반복하거나 과도한 홍보성 표현을 사용하지 않는다.
+
+## 4. 현재 사이트 결과물 (main 소스 확인 기준)
+
+| 페이지 | 소스 | 내용 |
+| --- | --- | --- |
+| Home / | index.html | 정체성, 연구 주제, 갤러리 사진 3개, 연구 하이라이트, 최신 News, 모집 |
+| Research /research/ | research.md | 4개 연구 주제, 3단계 분석 접근, 주제별 대표 논문 |
+| People /people/ | people.md | PI, 대학원생, 조건부 학부연구생, Alumni |
+| Publications /publications/ | publications.md | 연도별 전체 논문, DOI/외부 링크 |
+| News /news/ | news.md | 역순 공식 소식 타임라인 |
+| Gallery /gallery/ | gallery.md | 사진 및 설명 카드 |
+| Join Us /join/ | join.md | 지원자·협력자 안내, 연락 방법, 연구 문화 |
+| Contact /contact/ | contact.md | 소속, 주소, 이메일, 문의 |
+
+### Home 최신 확정 소스 문구
+
+- H1: Mechanistic Electrochemical Diagnostics
+- Tagline: Decoding interfaces, degradation, corrosion, and transport from electrochemical signals.
+- Description: Yoon Lab develops quantitative electrochemical diagnostics that connect measurable signals with the hidden mechanisms governing performance, lifetime, and failure in energy materials and devices.
+- About kicker: From signals to mechanisms
+- About lead: Electrochemical signals serve as inverse probes of hidden system states.
+- About detail: By combining impedance, transient response, mass change, and complementary characterization with physics-based analysis, we quantify reaction kinetics, transport limitations, interfacial degradation, and corrosion.
+- Research Themes title: Quantitative Diagnostics for Electrochemical Systems
+
+초기 Hero 제목은 “Decoding Electrochemical Interfaces, Degradation, and Corrosion”이었으나, 이후 연구 정체성 자체를 H1으로 올렸다. 초기 문구를 실수로 복원하지 않는다.
+
+### Research
+
+Hero: Electrochemical signals as windows into hidden states and mechanisms
+
+연구 주제 순서 (`_data/research.yml`):
+1. Advanced Electrochemical Diagnostics
+2. Electrochemical Interfaces and Degradation
+3. Corrosion in Energy Materials
+4. Solid-State and Polymer Electrolytes
+
+Approach: Signal acquisition → Parameter extraction → Mechanistic interpretation.
+
+대표 논문 그룹은 별도 `_data/publication_themes.yml`의 category slugs/interfaces, corrosion, diagnostics, energy-materials에 따르며, 위의 4개 연구 소개 카드와 데이터 분류를 혼동하지 않는다.
+
+### People
+
+PI: Taeho Yoon, Ph.D., Associate Professor. PI 카드 제목은 Electrochemical Engineering Lab, 아래 소속은 Department of Chemical Engineering, Kyung Hee University. 학력·경력·연구 관심 및 Google Scholar/ORCID 링크 제공.
+
+기준 소스에는 대학원생 4명(Seonghyeon Park, Yunju Kang, Yunjeong Kim, Uihyeon Lee)이 있다. 이의현은 Graduate Students의 Early-start M.S. Course로 이동 완료. Undergraduate Researchers는 데이터가 비어 있으면 표시하지 않는다. 최신 신분·사진·공개 이메일은 `_data/people.yml`을 확인하며 이 문서에 중복 기록하지 않는다.
+
+### Join Us (승인 문구)
+
+Title: Build electrochemical insight together
+
+Subtitle: Yoon Lab welcomes students and collaborators who want to connect electrochemical measurements with hidden interfacial processes, degradation, and corrosion.
+
+Contact materials:
+> Attach basic materials. A CV or resume and a short description of your research interests, relevant coursework, or previous project experience are helpful.
+
+Lab culture:
+> We value careful experiments, honest interpretation, quantitative reasoning, clear writing, and steady progress. Students are encouraged to connect physical understanding with experimental evidence and to develop their own scientific questions.
+
+이전 “Build quantitative electrochemical science together”는 정량적이라는 표현이 제목에서 다소 부자연스럽다는 이유로 변경했다. 초기 연락 단계의 transcript 요구도 삭제했다. Lab culture에서는 연구실 슬로건보다 학생의 연구 태도와 성장에 초점을 둔다.
+
+### News / Gallery / Contact
+
+- News: 논문 accept/published, 모집, 합류, 수상, 학회, 학위 심사, 졸업, 주요 연구실 이정표. 단순 식사·회식·반복 모임 등은 Gallery에 적합하다. 공식 성취에는 Congratulations! 사용 가능.
+- Gallery: 초기 placeholder 설계에서 실제 사진·캡션으로 확장했다. 기준 main에는 사진 경로가 지정된 12개 항목이 있다. Home 사진 strip은 gallery 데이터의 앞 3개 항목을 사용한다. 현재 Home strip에는 빈 이미지 처리 조건이 없으므로 첫 3개 항목은 실제 이미지가 있는 것으로 관리하거나 향후 템플릿을 개선한다.
+- Contact: Address, Email, Inquiries 카드. 공식 이메일과 주소의 기준은 `_config.yml`의 lab 항목이다. 기존 홈페이지 링크를 문의 카드로 대체했다.
+
+## 5. 리뉴얼 과정과 결과 (GitHub 기록)
+
+상세 소스와 이전 버전은 commit history에서 보존한다. 아래는 흐름을 파악하기 위한 주요 이정표이며 모든 중간 ZIP이나 채팅을 복제한 목록은 아니다.
+
+| 단계 | 주요 결정/결과 | 관련 commit |
+| --- | --- | --- |
+| 초기 구축 | Google Sites에서 GitHub Pages/Jekyll 기반으로 이동, 최신 Ruby/Jekyll 스택 채택 | [c2ba1d32](https://github.com/tyoon-lab/tyoon-lab.github.io/commit/c2ba1d32) |
+| 빌드 안정화 | 로컬 lock 및 생성 파일 제외, Actions 빌드 | f0a630e5, e367bf90 |
+| 디자인/정보 구조 | Footer 정리, 전체 논문 목록 간소화, 불필요 파일 제거 | 6d3d02fc, 68ead9f1, 8275c63d |
+| 반응형 | 모바일 가로 넘침·헤더·로고 수정, 데스크톱 폭 복원 | 2f4a52ec, 9e9fdb6b, d7c19195, 4e873c0f, 46baa438, 79a422a0 |
+| 콘텐츠 | People 개편, News 타임라인, Contact 정리, 하이라이트 업데이트 | a8765269, 6fa9ccf3, a279f4ad, 7be2af75 |
+| CSS/브랜딩 | CSS 통합, 갤러리 사진/캡션, 대학 소속 마크, PI 제목/사진 균형 | d1fd0a3f, 4c34e2b5, 435b82a6, 6e8db7b7, 52c2608c |
+| Hero/로고 | 시각적 위계 조절, 기존 YL 마크를 실제 로고로 교체 | 07ff8a7c, eca67575 |
+| 모집/구성원 | Join Us 문구 수정, 대학원생 이동 | 0602277a, 4a4771f3 |
+| 도메인/검색 | 학교 도메인, sitemap, Search Console 설정 | 1df67074, cc448601 |
+| 공개 콘텐츠 | 구성원 사진/리뉴얼 소식, DOI 추가 및 보완 | a1c938c3, 36349b27, 81ce6467 |
+| 정체성 강화 | Mechanistic Electrochemical Diagnostics를 Home 중심에 배치, 메시지 위계 정리 | 26d689e1, 6dc9ceef |
+| 연구 설명/현장감 | Research 범위 및 3단계 접근 정리, Home 사진 strip 추가 | 289b2142, 8056a146 |
+
+CSS는 이미 한 차례 통합했다. 이후 추가 조정이 쌓였으므로 향후 중복 선택자와 !important를 점검하되, 잘 작동하는 규칙을 일괄 삭제하지 않는다. 이전 패치 ZIP보다 현재 main이 최종 결과물이다.
+
+## 6. 파일 구조와 수정 위치
+
+| 대상 | 파일 |
+| --- | --- |
+| 공통 사이트 정보, URL, 소속/연락처, 플러그인 | _config.yml |
+| 연구 소개 카드 | _data/research.yml |
+| 논문 분류 이름과 설명 | _data/publication_themes.yml |
+| 전체 및 대표 논문 | _data/publications.yml |
+| Home 대표 성과 | _data/highlights.yml |
+| PI, 재학생, 졸업생 | _data/people.yml |
+| 뉴스 | _data/news.yml |
+| 갤러리 및 Home 사진 | _data/gallery.yml |
+| 전체 레이아웃 및 HTML head | _layouts/default.html |
+| 헤더/내비게이션/로고 | _includes/header.html |
+| 푸터 | _includes/footer.html |
+| 디자인 | assets/css/style.css |
+| 모바일 메뉴 동작 | assets/js/main.js |
+| 사진 | assets/images/people/, assets/images/gallery/ |
+| 헤더 로고 | assets/images/logo-yoonlab-mark.png |
+| 실제 연결된 favicon | assets/images/favicon.svg |
+| 검색 크롤링 안내 | robots.txt |
+| Ruby 의존성 | Gemfile |
+| 배포 자동화 | .github/workflows/pages.yml |
+| 운영 및 리뉴얼 기록 | README_KR.md (Jekyll 빌드 제외) |
+
+## 7. 콘텐츠 업데이트 실무
+
+### 공통
+
+1. GitHub Desktop에서 main을 Fetch/Pull한 뒤 최신 파일을 수정한다. 다른 세션이 변경한 내용을 덮어쓰지 않는다.
+2. YAML의 기존 항목을 복사하여 값만 변경한다. 같은 목록은 같은 들여쓰기(일반적으로 하이픈 앞 공백 2칸)를 사용한다. 탭 금지. 빈 배열은 `[]`, 비어 있는 선택 필드는 `""`로 명확히 표시한다.
+3. 공개 정보의 정확성, 공개 동의, 링크, 날짜, 영문 이름 등을 확인한다.
+4. 로컬에서 build 및 미리보기 후 변경 diff를 확인한다. 관련 파일만 commit/push한다.
+
+### 논문
+
+원본 Excel은 내부 관리용 기준으로 보관하고, 공개용 YAML만 GitHub에 저장한다. 내부 인센티브·금액·비공개 메모·지원자 정보는 제외한다. 논문 제목, 저자 순서, 저널, 출판연도, DOI 등을 출판사 기록과 대조하고 DOI 중복 및 제목 중복을 확인한다. 기존 레코드의 number 체계는 보존하고 새 항목의 번호와 배치 규칙은 최신 목록과 일관되게 정한다. 전체 목록은 YAML의 순서를 기반으로 연도별 그룹을 만들므로 최신 논문이 먼저 오도록 배치한다.
+
+예시 (실제 논문이 아닌 형식 예제):
+```yaml
+- number: 1
+  year: 2026
+  authors: "Author A, Author B"
+  title: "Example paper title"
+  journal: "Example Journal"
+  volume: ""
+  issue: ""
+  pages: ""
+  month: "2026.12.01"
+  publisher: ""
+  category: diagnostics
+  featured: false
+  research_featured: false
+  featured_order: 999
+  highlight: ""
+  link: ""
+  doi: ""
+```
+대표 논문이면 `research_featured: true`, 적절한 category 및 featured_order를 선택한다. Research는 해당 category와 플래그를 필터링한다. DOI는 10... 형태의 식별자만 넣는다(템플릿에서 https://doi.org/를 붙임). DOI가 없으면 확인된 link를 사용하고, 둘 다 없으면 제목만 표시한다. Home의 대표 연구 하이라이트는 별도 highlights.yml이므로 의도적으로 바꿀 때 함께 검토한다. Accepted 소식은 News에 추가할 수 있지만 출판 상태와 서지 정보는 구별한다.
+
+### 구성원
+
+```yaml
+graduate_students:
+  - name: "Example Name"
+    role: "M.S. Course"
+    email: ""
+    photo: ""
+    topic: "Example research topic"
+undergraduate_students: []
+```
+실제 수정은 전체 people.yml을 예제로 덮어쓰지 말고 대상 항목만 옮기거나 수정한다. 졸업 시 Current Members에서 제거하고 적절한 alumni_groups 아래 people에 이동한다. 신규 사진은 공개 동의를 받고 assets/images/people/에 넣은 후 photo 경로를 지정한다. 이름 및 소속 정보의 공개 여부를 확인한다.
+
+### News
+
+```yaml
+- date: "2026-12-10"
+  display_date: "2026.12"
+  category: "Publication"
+  title: "Example news title"
+  summary: "Example summary."
+  link: "/publications/"
+```
+date는 정렬 기준이며 display_date는 선택 사항이다. 실제 날짜를 입력하고 모호한 정확한 날짜를 지어내지 않는다. Home은 최신 3개 News를 표시한다. 모집 공지는 모집 종료 후 현재 상태를 확인하여 갱신한다.
+
+### Gallery
+
+```yaml
+- title: "Example photo"
+  category: "Conference"
+  date: "2026-12"
+  image: "/assets/images/gallery/example.jpg"
+  description: "Example description."
+```
+사진 공개 허락 및 저작권 확인, 개인 정보가 보이지 않는지 점검, 크기 최적화 후 파일을 추가한다. 현재 Gallery는 데이터 순서대로 렌더링하며 Home은 앞 3개를 사용한다. 사진을 새로 추가하거나 순서를 변경하면 두 페이지 모두 확인한다.
+
+### Join Us / Contact
+
+모집 대상·학기·문의 문구가 변할 때 join.md, news.yml을 함께 검토한다. 초기 성적표 요청은 추가하지 않는다. 연락처 변경은 _config.yml과 관련 하드코딩된 내용 및 학과·Scholar 링크도 검토한다.
+
+## 8. 로컬 실행과 배포
+
+Windows의 GitHub Desktop에서 저장소를 열고 해당 폴더에서 명령 프롬프트를 실행한다. 개인 PC의 절대 경로는 사람마다 다르므로 저장소 루트를 기준으로 안내한다.
+
+첫 설정 또는 의존성 변경 시:
 ```cmd
 ruby -v
 gem -v
 gem install bundler
 bundle install
-bundle exec jekyll serve --livereload
 ```
-
-성공하면 브라우저에서 아래 주소로 접속합니다.
-
-```text
-http://localhost:4000
-```
-
-명령 프롬프트에 아래와 비슷하게 나오면 정상입니다.
-
-```text
-Server address: http://127.0.0.1:4000/
-Server running... press ctrl-c to stop.
-```
-
-## 2. 기존 `Gemfile.lock` 문제
-
-예전에 Ruby 4.0, Ruby 3.1 등 다른 버전에서 실행하다가 문제가 났다면, 폴더 안에서 아래 파일을 삭제한 뒤 다시 실행하세요.
-
+검증 및 미리보기:
 ```cmd
-del Gemfile.lock
-bundle install
+bundle exec jekyll build
 bundle exec jekyll serve --livereload
 ```
+http://localhost:4000/ 에서 확인. 서버 종료는 Ctrl+C.
 
-이 압축본에는 처음부터 `Gemfile.lock`을 넣지 않았습니다.
+현재 Gemfile은 Jekyll ~> 4.4와 Windows/최신 Ruby 호환 의존성을 사용한다. github-pages gem으로 무조건 되돌리지 않는다. 현재 Actions는 Ubuntu, Ruby 3.4, bundler-cache, Jekyll build, upload-pages-artifact, deploy-pages로 구성된다. main push 또는 workflow_dispatch로 실행된다.
 
-## 3. 주로 수정할 파일
+GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의 build/deploy 상태 확인 → 공개 사이트 확인. 웹에서 GitHub를 직접 수정했다면 로컬에서 Pull 후 다음 작업을 시작한다. 사이트 캐시 의심 시 Ctrl+F5 또는 ?v=변경값을 사용한다. 단, 캐시 우회는 배포 성공 확인을 대체하지 않는다.
 
-논문, 뉴스, 멤버 정보는 아래 YAML 파일만 수정하면 됩니다.
+## 9. 학교 도메인과 검색 설정
 
-```text
-_data/publications.yml
-_data/highlights.yml
-_data/members.yml
-_data/news.yml
-_data/research.yml
-```
+공식 주소는 https://yoonlab.khu.ac.kr/ 이다. 학교 하위 도메인 연결은 사용자가 정보처에 요청했고 실제 접속 성공을 보고했다. 일반적인 GitHub Pages subdomain 구성은 yoonlab.khu.ac.kr CNAME → tyoon-lab.github.io (https:// 및 끝 / 없이)이며 GitHub Settings → Pages → Custom domain에 학교 주소를 저장한다. 실제 DNS 레코드와 HTTPS 강제 설정은 필요한 때 다시 확인한다. GitHub Actions 방식에서는 CNAME 파일이 필수는 아니며 현재 main에 CNAME 파일은 없다. 설정이 정상인 사이트에 임의로 추가하지 않는다.
 
-페이지 본문은 아래 파일을 수정합니다.
+- _config.yml: url = https://yoonlab.khu.ac.kr, baseurl = "", title 및 description 설정 완료.
+- Gemfile 및 plugins에 jekyll-seo-tag, jekyll-sitemap 존재.
+- robots.txt: User-agent: *, Allow: /, Sitemap: https://yoonlab.khu.ac.kr/sitemap.xml.
+- sitemap.xml은 빌드 시 자동 생성된다. 원본 폴더에 없더라도 정상.
+- 사용자가 sitemap.xml에서 8개 공식 URL(모든 메뉴 페이지)을 확인했고 Search Console 소유권 인증과 sitemap 제출 완료를 보고했다.
+- Search Console: https://search.google.com/search-console/ ; URL-prefix property https://yoonlab.khu.ac.kr/ ; sitemap.xml 제출.
+- 학과 홈페이지와 Google Scholar 링크도 연결했다고 보고했다.
+- Google Sites 이전 안내를 권장했다. 아래 문구와 버튼을 기존 사이트 최상단 또는 공지 영역에 넣는다. 실제 게시 여부는 미확인.
 
-```text
-index.html
-research.md
-people.md
-publications.md
-news.md
-join.md
-contact.md
-```
+> Yoon Lab has moved to a new official website.  
+> New website: https://yoonlab.khu.ac.kr  
+> This Google Sites page is no longer actively updated.
 
-## 4. GitHub Pages 배포 메모
+버튼: Visit New Yoon Lab Website → https://yoonlab.khu.ac.kr/
 
-이 버전은 최신 Jekyll 기반입니다. GitHub Pages에서 GitHub의 기본 Jekyll 빌드를 그대로 쓰기보다, 나중에는 GitHub Actions로 빌드/배포하는 방식을 권장합니다. 그래야 로컬에서 쓰는 최신 Jekyll 환경과 GitHub 배포 환경이 맞습니다.
+검색 제출과 실제 검색 색인은 서로 다르다. Search Console에서 sitemap 성공 여부, 색인 및 URL 검사 상태를 추후 확인한다. 인증 파일/기존 인증 방식을 임의로 삭제하지 않는다.
 
-## 5. 디자인 방향
+## 10. 검증, 문제 해결 및 알려진 기술 부채
 
-- Main color: deep navy / charcoal
-- Accent color: muted gold
-- Identity message: Decoding Electrochemical Interfaces, Degradation, and Corrosion
-- Core sections: Research Themes, Featured Research Highlights, News & Opportunities, Join Us
+| 문제 | 조치 |
+| --- | --- |
+| YAML did not find expected key | 오류 줄과 위·아래 목록 들여쓰기 확인. 실제 사례: Uihyeon Lee 항목 하이픈 앞 공백 1칸을 2칸으로 맞춤. |
+| Ruby/Bundler 호환 문제 | Ruby 및 Gemfile 확인. 로컬 Gemfile.lock이 다른 환경에서 생성되어 충돌하는 경우 백업 후 로컬 lock을 재생성하고 bundle install. 정상 lock을 무조건 제거하지 않는다. |
+| 로고 변경이 안 보임 | 실제 header의 span.brand-mark.brand-logo 및 이미지 경로를 확인하고 캐시·배포를 점검. |
+| 공개 사이트에 변화 없음 | GitHub Desktop push, Actions 성공, custom domain, 캐시를 차례로 확인. |
+| 모바일 화면 옆으로 넓어짐 | 내비게이션 overflow-x, 컨테이너 폭, grid min-width, 이미지 크기 및 breakpoint 점검. |
+| sitemap에 이전 주소가 남음 | _config.yml url/baseurl 및 재빌드 확인. |
+
+기준 사용자가 제공한 Lighthouse Desktop 화면: Performance 100, Accessibility 90, Best Practices 100, SEO 100, Agentic Browsing 1/2 (Accessibility tree is not well-formed). 이는 당시 측정 결과이며 전체 사이트나 현재 성능 보증이 아니다. Agentic Browsing의 실패 상세 요소는 확인되지 않았다. 추후 Lighthouse 상세 항목을 펼쳐 실제 실패 요소를 확인하고, semantic HTML, 접근성 이름, SVG, heading, 대비 등을 검증한다.
+
+이번 문서화 중 실제 소스에서 발견한 사항 (문서 갱신 외 별도 수정은 하지 않음):
+- `{% seo %}`가 _includes/header.html의 body 쪽에 들어가 있고, _layouts/default.html의 실제 head에는 수동 title/description이 있다. SEO 태그를 실제 head로 옮기면서 title/description 중복을 제거하는 후속 수정이 필요하다. 배포 HTML의 canonical, meta description, Open Graph 등을 확인할 것.
+- favicon은 현재 _layouts/default.html에서 기존 YL 문자가 들어간 favicon.svg를 연결한다. 헤더 새 로고와 favicon을 동일하게 가져갈지 판단할 것(작은 아이콘에는 단순화된 심볼이 적합할 수 있다).
+- People과 Contact의 front matter에 nav 값이 없다. header active 표시를 필요한 경우 정리한다.
+- _config.yml의 lab.current_site는 이전 Google Sites 주소를 담고 있다. 레거시 주소로 쓰이는지 실제 사용처를 확인 후 필요한 경우 명칭/값을 정리한다.
+- style.css는 d1fd0a3f에서 통합 작업이 이루어졌으나 그 이후 추가 규칙이 있다. 화면 회귀 검증 없이 대규모 정리를 하지 않는다.
+
+## 11. 배포 검수 체크리스트와 운영 주기
+
+- [ ] 변경 대상 및 최신 main 확인, 공개 데이터만 반영
+- [ ] YAML 문법, Jekyll build, 오류 없는지 확인
+- [ ] 대상 페이지와 연관 페이지(특히 Home) 데스크톱/모바일 확인
+- [ ] 이미지/링크/DOI/이메일/메뉴 및 가로 넘침 확인
+- [ ] 의도하지 않은 변경이 없는지 diff 확인
+- [ ] commit/push, Actions build/deploy 확인
+- [ ] 공식 URL에서 반영 확인
+- [ ] 주요 변경 이유와 남은 문제 기록
+
+논문 출판 → Publications + 필요 시 News/Research/Highlights.  
+학생 합류·졸업 → People + 필요 시 News.  
+학회·수상 → News 및 Gallery.  
+사진 추가 → Gallery 및 Home strip.  
+모집 기간 변경 → Join Us 및 News.  
+주기적으로 링크, HTTPS, 색인 상태, 모바일 접근성, 공개 정보 정확성 확인.
+
+## 12. 기록 범위와 남은 일
+
+리뉴얼의 실제 결과물은 위에 명시한 기존 main 소스와 Git commit 이력에 보존되어 있다. 과거 대화에서 제공된 중간 ZIP/스크린샷 전체를 이번 갱신에서 재수집하거나 다시 업로드하지 않았다. 승인된 결정과 시행착오를 문서에 통합했고, 과거 파일을 복원하여 현재 배포 소스를 덮어쓰지 않았다.
+
+운영 우선순위: SEO 태그 위치 정정 및 검증, 기존 Google Sites 이전 공지 게시 여부, Search Console 색인 상태, favicon/접근성 확인, 구성원 및 논문 업데이트. 홈페이지를 다시 디자인하는 것은 우선순위가 아니다.
