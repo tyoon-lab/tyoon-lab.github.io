@@ -360,3 +360,7 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - PI 승인에 따라 기존 브랜드 금색 #c99a2e 및 어두운 배경, 로고, favicon, 장식선/아이콘은 유지하고 밝은 배경 위 작은 금색 텍스트만 #89671d(일반 밝은 배경) 및 #805e18(연한 금색 배경)로 조정. WCAG 대비 계산: #89671d는 흰색 5.22:1, 크림 4.92:1, 회색 4.91:1; #805e18은 연한 금색 #f7ecd0 대비 5.06:1. 기존 약 2.42–2.57:1 대비 개선. 밝은 배경에서의 금색 링크 hover도 해당 텍스트 토큰 사용.
 - 최신 main에서 Gallery 신규 사진 반영(총 24개 데이터 항목) 확인. 이번 작업에서는 사진/연구 내용/레이아웃 변경 없음.
 - Lighthouse workflow는 배포 성공 이후 자동 실행되도록 조정하여 이전 배포본을 측정하는 경쟁 조건을 줄임. 수동 실행도 유지. 이번 색상 변경의 배포 및 실제 측정 결과는 Actions에서 확인.
+
+### 2026-12-10 — Gallery 사진 선별
+
+- PI 요청으로 2026년 5월 Teacher's Day group photo 및 Lab dinner 사진 2장을 Gallery 목록과 현재 공개 이미지 파일에서 제외. 2025년 Teacher's Day group photo, 2026년 Teacher's Day photo booth 및 나머지 사진은 유지. 총 22개 항목. Home 최신 3장과 News는 변경 없음. Git 이력에는 이전 파일이 남아 있을 수 있으며 이력 재작성은 하지 않음.

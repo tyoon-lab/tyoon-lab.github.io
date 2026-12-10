@@ -22,23 +22,11 @@
   image: "/assets/images/gallery/ksiec-fall-photo-booth-2026-10.jpg"
   description: "Photo booth memories from the 2026 KSIEC Fall Meeting."
 
-- title: "Teacher's Day group photo"
-  category: "Lab life"
-  date: "2026-05"
-  image: "/assets/images/gallery/teachers-day-group-2026-05.jpg"
-  description: "Yoon Lab members celebrating Teacher's Day."
-
 - title: "Teacher's Day photo booth"
   category: "Lab life"
   date: "2026-05"
   image: "/assets/images/gallery/teachers-day-photo-booth-2026-05.jpg"
   description: "Photo booth snapshots from the Teacher's Day celebration."
-
-- title: "Lab dinner"
-  category: "Lab life"
-  date: "2026-05"
-  image: "/assets/images/gallery/lab-dinner-2026-05.jpg"
-  description: "Yoon Lab members gathering for a lab dinner."
 
 - title: "Farewell gathering — Suhyeon Kim"
   category: "Lab life"
