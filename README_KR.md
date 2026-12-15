@@ -426,3 +426,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 ### 2026-12-15 — PI 연구자 인용 영향력 이력 추가
 
 - PI 승인: People의 Honors & Recognition에 World's Top 2% Scientists single-year citation impact 2024–2026 editions 한 줄 추가. News에도 3년 연속 포함 소식을 2026.10로 기록(2026년판 원자료 공개일 2026-10-07 기준). 개인별 2024/2025/2026 등재는 TOPSCINET 공개 프로필에서 확인, 공식 Elsevier 원자료 DOI 10.17632/btchxktzyw.9의 공개일/방법론/2025년 인용 데이터 기준 확인. 원자료 개별 행을 직접 내려받아 대조하지는 않았으므로 프로필은 Listing history, 원자료는 Data source로 구분해 연결. Stanford 수여 상으로 표현하지 않고 인용 영향력 데이터베이스 등재로 기술. 이미지, 순위, h-index 미게시. Home 최신 뉴스 자동 정렬 유지, 다른 콘텐츠/디자인 변경 없음.
+
+- PI 화면 피드백: Education(좌) / Professional History(우) 원래의 2열 배치를 복구하고 Honors & Recognition은 그 아래 전체 폭에 한 줄로 배치(작은 화면에서는 자연스럽게 줄바꿈). People의 Data source / Listing history 표시 링크 제거, News의 출처 링크 및 데이터는 유지. Google Scholar/ORCID 등 기존 프로필 링크는 변경하지 않음.

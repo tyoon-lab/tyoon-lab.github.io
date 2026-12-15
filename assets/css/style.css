@@ -1560,3 +1560,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offs
 .news-card h3 a { border-bottom: 1px solid rgba(201,154,46,.45); }
 .news-card .news-actions { margin-top: 11px; }
 @media(max-width:600px) { .home-research-visual { padding: 8px 10px; } .home-research-copy { padding: 18px; gap: 12px; grid-template-columns: 42px minmax(0,1fr); } .home-research-copy .theme-icon { width:42px; height:42px; } }
+
+/* PI recognition spans both columns, preserving the original CV layout. */
+.pi-profile-details .pi-recognition { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--border); }
+.pi-recognition .compact-list li:last-child { margin-bottom: 0; }
