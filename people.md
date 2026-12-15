@@ -51,12 +51,24 @@ description: "Meet the principal investigator, graduate students, undergraduate 
 
       <div class="pi-profile-details">
         <div>
-          <h4>Education</h4>
-          <ul class="compact-list">
-            {% for item in pi.education %}
-              <li><strong>{{ item.degree }}</strong>, {{ item.institution }} <span>{{ item.period }}</span></li>
-            {% endfor %}
-          </ul>
+          <div>
+            <h4>Education</h4>
+            <ul class="compact-list">
+              {% for item in pi.education %}
+                <li><strong>{{ item.degree }}</strong>, {{ item.institution }} <span>{{ item.period }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% if pi.recognition and pi.recognition.size > 0 %}
+          <div class="pi-recognition">
+            <h4>Honors &amp; Recognition</h4>
+            <ul class="compact-list">
+              {% for item in pi.recognition %}
+                <li>{{ item.description | escape }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
         </div>
 
         <div>
@@ -67,17 +79,6 @@ description: "Meet the principal investigator, graduate students, undergraduate 
             {% endfor %}
           </ul>
         </div>
-
-        {% if pi.recognition and pi.recognition.size > 0 %}
-        <div class="pi-recognition">
-          <h4>Honors &amp; Recognition</h4>
-          <ul class="compact-list">
-            {% for item in pi.recognition %}
-              <li>{{ item.description | escape }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
       </div>
     </article>
   </div>
