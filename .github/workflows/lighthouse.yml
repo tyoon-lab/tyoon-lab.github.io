@@ -112,7 +112,16 @@ jobs:
                 await target.screenshot({path:'audit/news-popup-'+process.env.DEVICE+'.png'});
               }
               if(popup) {
-                await Promise.all([popup.waitForEvent('close'),popup.keyboard.press('Escape')]);
+                // Escape may close the popup before Playwright receives key-up.
+                // Accept only this expected transport error AND require actual closure.
+                const closed = popup.waitForEvent('close',{timeout:10000});
+                const action = i === 0
+                  ? viewer.locator('[data-news-close]').click()
+                  : popup.keyboard.press('Escape');
+                await Promise.all([closed,action.catch(error => {
+                  if (!/Target page, context or browser has been closed/.test(String(error))) throw error;
+                })]);
+                if(!popup.isClosed() || page.isClosed()) throw Error('Popup closure failed or original News page closed');
               } else {
                 await page.keyboard.press('Escape');
                 await viewer.waitFor({state:'hidden'});

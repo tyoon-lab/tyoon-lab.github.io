@@ -406,3 +406,8 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 
 - PI 요청으로 2023.09 영남대학교에서 경희대학교 화학공학과로 이전한 소식(Lab milestone) 추가. People의 경력 기록과 일치하며 정확한 일자는 미확인으로 월까지만 표기. 관련 이전 사진 미확인으로 팝업 미추가. 최신순 타임라인 유지.
 - News 데스크톱 별도 사진창 기본 560×500 → 680×600px, 작은 화면에서는 기존 가용 화면 제한 유지. 모바일/팝업 차단 시 dialog 최대 폭 680px(화면 폭 92% 제한), 사진 최대 높이 44→54vh/dvh. 중앙 배치, 원본 비율, 크기 변경 제한 요청 및 브라우저 정책상 제한은 유지. Gallery와 링크 디자인은 변경하지 않음.
+
+### 2026-12-15 — News PC 자동 검사 오판 수정
+
+- Pages 배포 #54/#55 성공. 배포 후 Lighthouse run 49444429829/49445033671은 News desktop의 Verify News photo viewer 단계만 실패(다른 8개 job 성공). News desktop Lighthouse 다섯 항목 100점 확인. 로그에서 Esc 입력 직후 Playwright keyboard.press가 닫힌 창에 대한 key-up 응답을 받지 못해 "Target page, context or browser has been closed" 발생. 실제 창 닫힘과 테스트 실패가 동시에 일어나는 경쟁 조건으로 판단.
+- 검사 코드만 수정: 창 닫힘 이벤트를 먼저 기다리고, 첫 항목은 닫기 버튼, 나머지는 Esc를 테스트. 해당 연결 종료 오류만 허용하되 10초 이내 실제 팝업 닫힘 및 원래 뉴스 페이지 생존을 필수 확인. 그 외 오류 및 사진 로딩/탐색 실패는 그대로 실패 처리. 홈페이지 소스/디자인/뉴스 데이터 변경 없음. 전체 재검사 결과는 새 Actions 실행에서 확인.
