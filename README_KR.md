@@ -430,3 +430,8 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - PI 화면 피드백: Education(좌) / Professional History(우) 원래의 2열 배치를 복구하고 Honors & Recognition은 그 아래 전체 폭에 한 줄로 배치(작은 화면에서는 자연스럽게 줄바꿈). People의 Data source / Listing history 표시 링크 제거, News의 출처 링크 및 데이터는 유지. Google Scholar/ORCID 등 기존 프로필 링크는 변경하지 않음.
 
 - PI 추가 의견 반영: Honors & Recognition을 Education 바로 아래 왼쪽 열에 배치하고 두 항목 사이 구분선은 사용하지 않음(24px 여백으로 구분). 오른쪽 Professional History 및 프로필 상단의 기존 구분선 유지. 문구, 링크 정책, News 등은 변경하지 않음.
+
+### 2026-12-15 — Join Us 및 Contact 시각자료 보강
+
+- Join Us 소개 아래 2025 KECS 학회 단체사진 및 2025 Teacher's Day 단체사진을 기존 Gallery 파일에서 재사용. 학생 모집 문구, 2027 Fall 및 지원 방법/연구 문화는 변경하지 않음. Gallery로 연결하고 별도 이미지 복제 없음. PC 2열, 모바일 1열.
+- Contact는 실제 국제캠퍼스 사색의 광장 사진(2016, Wikimedia Commons, 1997au, CC BY-SA 4.0)을 주소 카드와 나란히 배치하고, Email/Inquiries를 아래 2열로 구성. 사진은 외부 원본 썸네일 URL 참조, 사진 설명·촬영연도·저작자·라이선스 링크 표시. 공학관 사진으로 오인되지 않게 사색의 광장 명시. 학교 공식 영문 Global Campus Map & Directions(https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050)의 College of Engineering 번호 6 확인 및 지도 링크 추가. 연구실 호수는 미확인으로 추가하지 않음. 기존 주소/이메일/문의 내용 유지. 외부 이미지 가용성과 배포된 실화면은 배포 후 확인 필요.

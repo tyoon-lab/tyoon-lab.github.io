@@ -16,8 +16,17 @@ description: "Contact Yoon Lab in the Department of Chemical Engineering at Kyun
 
 <section class="section">
   <div class="container">
-    <div class="contact-grid">
-      <article class="contact-card">
+    <div class="contact-location">
+      <figure class="contact-campus-photo">
+        <a href="https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050" target="_blank" rel="noopener noreferrer" aria-label="Open the official Global Campus map">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Speculation_plaza.jpg/960px-Speculation_plaza.jpg" alt="Philosopher's Square at Kyung Hee University's Global Campus" width="960" height="540" loading="lazy">
+        </a>
+        <figcaption>
+          <strong>Kyung Hee University · Global Campus</strong>
+          <span>Philosopher's Square (2016). Photo: <a href="https://commons.wikimedia.org/wiki/File:Speculation_plaza.jpg" target="_blank" rel="noopener noreferrer">1997au</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>
+        </figcaption>
+      </figure>
+      <article class="contact-card contact-address-card">
         <h2>Address</h2>
         <p>
           {% if site.lab.address_lines %}
@@ -32,8 +41,15 @@ description: "Contact Yoon Lab in the Department of Chemical Engineering at Kyun
             Republic of Korea
           {% endif %}
         </p>
+        <div class="contact-visit">
+          <h3>Campus location</h3>
+          <p>Global Campus · College of Engineering (No. 6 on the official campus map).</p>
+          <a class="btn secondary home-section-link" href="https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050" target="_blank" rel="noopener noreferrer">Campus map &amp; directions</a>
+        </div>
       </article>
+    </div>
 
+    <div class="contact-grid contact-inquiry-grid">
       <article class="contact-card">
         <h2>Email</h2>
         <p>

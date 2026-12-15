@@ -32,6 +32,20 @@ description: "Join Yoon Lab at Kyung Hee University. Graduate student recruitmen
       </p>
     </div>
 
+    <div class="join-photo-grid" aria-label="Research and lab life at Yoon Lab">
+      {% assign join_photos = "/assets/images/gallery/kecs-fall-group-2025-11.jpg|/assets/images/gallery/group-photo-2025-05-22.jpg" | split: "|" %}
+      {% for path in join_photos %}
+      {% assign photo = site.data.gallery | where: "image", path | first %}
+      <figure class="join-photo-card">
+        <a href="{{ '/gallery/' | relative_url }}" aria-label="Explore the gallery: {{ photo.title | escape }}">
+          <img src="{{ photo.image | relative_url }}" alt="{{ photo.description | escape }}" loading="lazy">
+        </a>
+        <figcaption>{{ photo.title }} <span>· {{ photo.date | date: "%Y" }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="join-photo-links"><a class="text-link" href="{{ '/gallery/' | relative_url }}">Explore lab life</a></div>
+
     <div class="join-card-grid">
       <article class="join-card">
         <div class="join-card-icon">01</div>
