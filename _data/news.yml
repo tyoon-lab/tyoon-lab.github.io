@@ -3,18 +3,31 @@
   category: "Award"
   title: "Congratulations to Uihyeon Lee on receiving a poster presentation award"
   summary: "Uihyeon Lee received an Excellence Award for his poster presentation at the Undergraduate Research Symposium. Congratulations!"
+  photos:
+    - "/assets/images/gallery/poster-award-uihyeon-2026-11.jpg"
 
 - date: "2026-11"
   display_date: "2026.11"
   category: "Conference"
   title: "Yoon Lab attended the 2026 KECS Fall Meeting"
   summary: "Yunju Kang presented her research at the Fall Meeting of the Korean Electrochemical Society."
+  photos:
+    - "/assets/images/gallery/kecs-fall-yunju-2026-11.jpg"
+  external_links:
+    - label: "KECS website"
+      url: "https://www.kecs.or.kr/"
 
 - date: "2026-10"
   display_date: "2026.10"
   category: "Conference"
   title: "Yoon Lab attended the 2026 KSIEC Fall Meeting"
   summary: "Seonghyeon Park presented his research at the Fall Meeting of the Korean Society of Industrial and Engineering Chemistry."
+  photos:
+    - "/assets/images/gallery/ksiec-fall-seonghyeon-2026-10.jpg"
+    - "/assets/images/gallery/ksiec-fall-photo-booth-2026-10.jpg"
+  external_links:
+    - label: "KSIEC website"
+      url: "https://www.ksiec.or.kr/"
 
 - date: "2026-07-14"
   display_date: "2026.07"
@@ -28,6 +41,9 @@
   category: "Publication"
   title: "Paper published in Chemical Engineering Journal"
   summary: "Congratulations to Suhyeon Kim and co-authors on the publication of their work on PEO–LiTFSI polymer electrolytes in Chemical Engineering Journal."
+  external_links:
+    - label: "Read publication"
+      url: "https://doi.org/10.1016/j.cej.2026.174986"
 
 - date: "2026-09-01"
   display_date: "2026 Fall"
@@ -42,12 +58,18 @@
   title: "Recruiting graduate students for Fall 2027 admission"
   summary: "Yoon Lab is recruiting motivated MS, PhD, and combined MS–PhD students for Fall 2027 admission. Students interested in electrochemical diagnostics, degradation, corrosion, solid-state and polymer electrolytes, or battery safety are encouraged to contact us."
   link: "/join/"
+  external_links:
+    - label: "KHU graduate admissions"
+      url: "https://iphak.khu.ac.kr/submenu.do?menuurl=2YmZUZGvsmKEoKRLPZRjqw%3D%3D"
 
 - date: "2026-01-15"
   category: "Publication"
   title: "Paper accepted in Applied Catalysis B: Environment and Energy"
   summary: "Our work on facet-resolved mechanistic insights into OER-selective seawater electrolysis on Co₃O₄ has been accepted. Congratulations to the authors!"
   link: ""
+  external_links:
+    - label: "Read publication"
+      url: "https://doi.org/10.1016/j.apcatb.2025.125974"
 
 - date: "2026-02"
   display_date: "2026.02"
@@ -68,6 +90,9 @@
   title: "Congratulations to Suhyeon Kim on receiving the Best Paper Presentation Award"
   summary: "Suhyeon Kim received the Best Paper Presentation Award at the KSIEC Fall Meeting for her presentation on coordination structure and oxidative stability of PEO-based solid electrolytes. Congratulations!"
   link: ""
+  external_links:
+    - label: "KSIEC website"
+      url: "https://www.ksiec.or.kr/"
 
 - date: "2025-11-10"
   display_date: "2025.11"
@@ -75,6 +100,12 @@
   title: "Yoon Lab attended KECS Fall Meeting"
   summary: "Yoon Lab members participated in the Fall meeting of the Korean Electrochemical Society, where Suhyeon Kim presented her research."
   link: ""
+  photos:
+    - "/assets/images/gallery/kecs-fall-suhyeon-2025-11.jpg"
+    - "/assets/images/gallery/kecs-fall-group-2025-11.jpg"
+  external_links:
+    - label: "KECS website"
+      url: "https://www.kecs.or.kr/"
 
 - date: "2025-11-01"
   display_date: "2025.11"
@@ -82,12 +113,20 @@
   title: "Yoon Lab attended KSIEC Fall Meeting"
   summary: "Yoon Lab members participated in the Fall meeting of the Korean Society of Industrial and Engineering Chemistry, where Suhyeon Kim presented her research."
   link: ""
+  photos:
+    - "/assets/images/gallery/ksiec-fall-suhyeon-2025-11.jpg"
+  external_links:
+    - label: "KSIEC website"
+      url: "https://www.ksiec.or.kr/"
 
 - date: "2025-05-10"
   category: "Publication"
   title: "Paper published in Advanced Functional Materials"
   summary: "Our work on copper corrosion in Li₆PS₅Cl-based all-solid-state batteries has been published. Congratulations to the authors!"
   link: ""
+  external_links:
+    - label: "Read publication"
+      url: "https://doi.org/10.1002/adfm.202420474"
 
 - date: "2025-04-30"
   category: "Recruiting"
@@ -100,6 +139,9 @@
   title: "Paper published in Chemical Engineering Journal"
   summary: "Our work on aqueous supercapacitors with an ultrawide potential window and pH-independent stability has been published. Congratulations to the authors!"
   link: ""
+  external_links:
+    - label: "Read publication"
+      url: "https://doi.org/10.1016/j.cej.2025.164012"
 
 - date: "2024-09-02"
   category: "Recruiting"
@@ -119,6 +161,8 @@
   title: "Graduation ceremony"
   summary: "Yoon Lab members celebrated graduation. Congratulations to the graduates!"
   link: ""
+  photos:
+    - "/assets/images/gallery/undergraduate-graduation-2022-02.jpg"
 
 - date: "2021-11-01"
   display_date: "2021.11"
@@ -126,6 +170,11 @@
   title: "Yoon Lab attended KIChE Fall Meeting"
   summary: "Yoon Lab members participated in the Fall meeting of the Korean Institute of Chemical Engineers."
   link: ""
+  photos:
+    - "/assets/images/gallery/kiche-fall-meeting-2021-10-28.jpg"
+  external_links:
+    - label: "KIChE website"
+      url: "https://www.kiche.or.kr/"
 
 - date: "2021-02-15"
   display_date: "2021.02"
@@ -133,6 +182,8 @@
   title: "Graduation ceremony"
   summary: "Yoon Lab members celebrated graduation. Congratulations to the graduates!"
   link: ""
+  photos:
+    - "/assets/images/gallery/undergraduate-graduation-2021-02.jpg"
 
 - date: "2020-07-01"
   display_date: "2020.07"
@@ -140,6 +191,11 @@
   title: "Yoon Lab attended KECS Spring Meeting in Jeju"
   summary: "Yoon Lab members participated in the KECS Spring meeting in Jeju."
   link: ""
+  photos:
+    - "/assets/images/gallery/kecs-spring-meeting-2020-07-18.jpg"
+  external_links:
+    - label: "KECS website"
+      url: "https://www.kecs.or.kr/"
 
 - date: "2019-09-01"
   display_date: "2019.09"
@@ -147,3 +203,5 @@
   title: "Yoon Lab opened"
   summary: "Yoon Lab began its activities as an electrochemical engineering laboratory."
   link: ""
+  photos:
+    - "/assets/images/gallery/lab-opening-2019.jpg"

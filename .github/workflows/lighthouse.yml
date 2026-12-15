@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [home, gallery, research]
+        page: [home, gallery, research, news]
         device: [desktop, mobile]
     steps:
       - uses: actions/setup-node@v4
@@ -62,6 +62,50 @@ jobs:
             console.log(JSON.stringify({sections:await page.locator('.research-feature').count(),failedImages:failed,viewport:page.viewportSize()}));
             if(failed.length) throw Error('Research images failed to load: '+failed.join(', '));
             await page.screenshot({path:'audit/research-'+process.env.DEVICE+'.png',fullPage:true,animations:'disabled'});
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Verify News photo viewer
+        if: matrix.page == 'news'
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            const mobile = process.env.DEVICE === 'mobile';
+            const page = await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:1000}});
+            await page.goto('https://yoonlab.khu.ac.kr/news/',{waitUntil:'networkidle'});
+            const triggers = page.locator('[data-news-open]');
+            if (await triggers.count() < 10) throw Error('News photo actions missing');
+            const viewer = page.locator('#news-viewer');
+            const full = viewer.locator('[data-news-full]');
+            for (let i=0;i<await triggers.count();i++) {
+              const trigger = triggers.nth(i);
+              await trigger.click();
+              await viewer.waitFor({state:'visible'});
+              if (!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('News photo failed '+i);
+              const expected = await trigger.evaluate(a=>a.parentElement.querySelector('template').content.querySelectorAll('[data-news-photo]').length);
+              if (await viewer.locator('[data-news-count]').textContent() !== '1 / '+expected) throw Error('Wrong photo count');
+              if(expected>1) {
+                await viewer.locator('[data-news-next]').click();
+                if(await viewer.locator('[data-news-count]').textContent() !== '2 / '+expected) throw Error('Next failed');
+                if(!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('Second photo failed');
+                await page.keyboard.press('ArrowLeft');
+                if(await viewer.locator('[data-news-count]').textContent() !== '1 / '+expected) throw Error('Keyboard failed');
+                await page.screenshot({path:'audit/news-popup-'+process.env.DEVICE+'.png'});
+              }
+              await page.keyboard.press('Escape');
+              await viewer.waitFor({state:'hidden'});
+              if(!(await trigger.evaluate(a=>document.activeElement===a))) throw Error('Focus restoration failed');
+            }
+            const external = await page.locator('.news-actions a[target="_blank"]').count();
+            if(external<10) throw Error('External links missing');
+            await page.screenshot({path:'audit/news-'+process.env.DEVICE+'.png',fullPage:true});
+            console.log(JSON.stringify({photoNews:await triggers.count(),externalLinks:external,allPhotoViewersPassed:true,viewport:page.viewportSize()}));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

@@ -64,9 +64,45 @@ description: "News, publications, recruiting, conferences, awards, and selected 
             {% endif %}
           </h3>
           <p>{{ item.summary }}</p>
+          {% if item.photos or item.external_links or item.details %}
+          <div class="news-actions">
+            {% if item.photos or item.details %}
+              {% assign first_photo = item.photos | first %}
+              <a class="news-action" href="{% if first_photo %}{{ first_photo | relative_url }}{% else %}#news-details-{{ forloop.index }}{% endif %}" data-news-open aria-haspopup="dialog" aria-controls="news-viewer" data-news-title="{{ item.title | escape }}">{% if item.details %}View details{% elsif item.photos.size == 1 %}View photo (1){% else %}View photos ({{ item.photos.size }}){% endif %}</a>
+              <template data-news-content>
+                {% if item.details %}<p data-news-detail>{{ item.details | escape }}</p>{% endif %}
+                {% for path in item.photos %}
+                  {% assign photo = site.data.gallery | where: "image", path | first %}
+                  <a data-news-photo href="{{ path | relative_url }}" data-caption="{{ photo.title | escape }} · {{ photo.date | escape }}" data-alt="{{ photo.description | default: photo.title | escape }}">{{ photo.title | escape }}</a>
+                {% endfor %}
+              </template>
+              {% if item.details %}<noscript><p id="news-details-{{ forloop.index }}">{{ item.details | escape }}</p></noscript>{% endif %}
+            {% endif %}
+            {% for link in item.external_links %}
+              <a class="news-action" href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span><span class="news-sr-only"> (opens in a new tab)</span></a>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<dialog class="gallery-viewer news-viewer" id="news-viewer" aria-labelledby="news-viewer-title">
+  <div class="gallery-viewer-inner">
+    <div class="gallery-viewer-top">
+      <p id="news-viewer-title"></p>
+      <button type="button" data-news-close aria-label="Close news viewer" autofocus>Close ×</button>
+    </div>
+    <p data-news-detail-text hidden></p>
+    <img data-news-full alt="" hidden>
+    <p data-news-caption aria-live="polite" hidden></p>
+    <div class="gallery-viewer-controls" data-news-controls hidden>
+      <button type="button" data-news-prev aria-label="Previous photo">← Previous</button>
+      <span data-news-count aria-live="polite"></span>
+      <button type="button" data-news-next aria-label="Next photo">Next →</button>
+    </div>
+  </div>
+</dialog>

@@ -389,3 +389,9 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - Interfaces #25/39/47 및 Corrosion #7/34 유지. Electrolytes #1 PEO–LiTFSI 유지, 부식 중심 #7 중복 제거. 전해질 직접 연구에 맞지 않는 논문으로 수량을 채우지 않는다. 각 선택 논문에 해당 주제와의 연결 근거 한 줄 추가. 하단 기존 publication category는 Research Themes와 별도 분류임을 명시. Publications 데이터 및 Home은 수정하지 않음. 개편 후 화면 검증은 배포 후 확인.
 
 - PI 최종 승인: Research 개편 및 대표 논문 재선정 결과 수락. 별도 Published figure · Advanced Science (2019), Impedance evolution during cycling 카드만 삭제. 네 연구 주제 개념도, 대표 논문 및 DOI 링크(Advanced Science 논문 포함), 제목 체계, 최근 연구 성과 자동 선정은 모두 유지. 향후 논문 그림 추가는 별도 선정 후 검토.
+
+### 2026-12-15 — News 선택형 사진 팝업 및 관련 링크
+
+- PI 승인에 따라 News의 기존 타임라인/문구/정렬을 유지하고 해당 소식에 관련 자료가 있을 때만 하단에 소형 링크 표시. 기존 Gallery 원본을 참조하는 사진 팝업 10건(12장), 입학처 일반대학원 모집요강, KECS/KSIEC/KIChE 공식 홈페이지, 공개 논문 4편 DOI 링크 추가. 2025 수상 뉴스에는 별도 수상 사진 미확인으로 학회 링크만 제공하며 2026 졸업 및 논문 심사 사진 등 미확인 자료는 연결하지 않음. 종료된 모집 공지는 유지, Fall 2027 공지는 일반대학원 모집요강 목록으로 연결(해당 후기 공고 자체를 의미하지 않음). 2025년 과거 모집에 신규 외부 링크 추가하지 않음.
+- 사진은 복제하지 않고 _data/news.yml의 선택형 photos 배열에 _data/gallery.yml의 image 경로를 등록. 캡션 및 alt는 Gallery 데이터에서 불러옴. external_links 배열은 label/url(HTTPS)로 등록; 외부 링크 새 탭. 선택형 details 문자열을 넣으면 팝업에서 상세 설명 표시 가능. 기존 제목 링크/People/Join 유지. 뉴스별 사진만 순환하며 키보드 방향키/Esc/닫기/포커스 복원 지원; Gallery 기존 기능은 변경하지 않음.
+- 배포 전 validator에 News 사진의 Gallery 등록 여부 및 외부 링크 형식 검사 추가. Lighthouse News PC/mobile 및 실브라우저 사진 로딩/그룹/다음/키보드/닫기/포커스 검사, 화면 PNG artifact 추가. 결과는 실제 Actions에서 확인. 외부 사이트 운영 및 향후 모집 일정은 해당 기관 공지 기준.

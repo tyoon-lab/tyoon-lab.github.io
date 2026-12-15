@@ -110,6 +110,13 @@ for item in data["gallery"]:
         p = local_path(image, BASE + "/")
         require(p is not None and p.is_file(), f"Missing gallery photo: {image}")
 require(len(gallery_paths) == len(set(gallery_paths)), "Duplicate gallery image paths")
+for item in data["news"]:
+    photos = item.get("photos") or []
+    require(isinstance(photos, list) and len(photos) == len(set(photos)), f"Invalid or duplicate news photos: {item.get('title')}")
+    for photo in photos:
+        require(photo in gallery_paths, f"News photo is not in Gallery: {photo}")
+    for link in item.get("external_links") or []:
+        require(bool(link.get("label")) and urlsplit(link.get("url") or "").scheme == "https" and bool(urlsplit(link.get("url") or "").netloc), f"Invalid news external link: {link}")
 for group in ("graduate_students", "undergraduate_students"):
     for person in data["people"].get(group) or []:
         require(isinstance(person, dict) and bool(person.get("name")), f"Blank member entry: {group}")
