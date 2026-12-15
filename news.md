@@ -68,7 +68,7 @@ description: "News, publications, recruiting, conferences, awards, and selected 
           <div class="news-actions">
             {% if item.photos or item.details %}
               {% assign first_photo = item.photos | first %}
-              <a class="news-action" href="{% if first_photo %}{{ first_photo | relative_url }}{% else %}#news-details-{{ forloop.index }}{% endif %}" data-news-open aria-haspopup="dialog" aria-controls="news-viewer" data-news-title="{{ item.title | escape }}">{% if item.details %}View details{% elsif item.photos.size == 1 %}View photo (1){% else %}View photos ({{ item.photos.size }}){% endif %}</a>
+              <a class="news-action" href="{% if first_photo %}{{ first_photo | relative_url }}{% else %}#news-details-{{ forloop.index }}{% endif %}" data-news-open data-news-title="{{ item.title | escape }}">{% if item.details %}View details{% elsif item.photos.size == 1 %}View photo (1){% else %}View photos ({{ item.photos.size }}){% endif %}</a>
               <template data-news-content>
                 {% if item.details %}<p data-news-detail>{{ item.details | escape }}</p>{% endif %}
                 {% for path in item.photos %}
@@ -79,7 +79,7 @@ description: "News, publications, recruiting, conferences, awards, and selected 
               {% if item.details %}<noscript><p id="news-details-{{ forloop.index }}">{{ item.details | escape }}</p></noscript>{% endif %}
             {% endif %}
             {% for link in item.external_links %}
-              <a class="news-action" href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span><span class="news-sr-only"> (opens in a new tab)</span></a>
+              <a class="news-action" href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.label | escape }} (opens in a new tab)">{{ link.label | escape }}</a>
             {% endfor %}
           </div>
           {% endif %}

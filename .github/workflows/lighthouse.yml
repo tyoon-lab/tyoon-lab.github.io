@@ -81,31 +81,46 @@ jobs:
             await page.goto('https://yoonlab.khu.ac.kr/news/',{waitUntil:'networkidle'});
             const triggers = page.locator('[data-news-open]');
             if (await triggers.count() < 10) throw Error('News photo actions missing');
-            const viewer = page.locator('#news-viewer');
-            const full = viewer.locator('[data-news-full]');
+            const style = await page.locator('.news-action').first().evaluate(a=>({color:getComputedStyle(a).color,fontSize:getComputedStyle(a).fontSize,margin:getComputedStyle(a.parentElement).marginTop}));
+            if(parseFloat(style.margin)<8 || parseFloat(style.fontSize)>=16 || style.color==='rgb(7, 20, 35)') throw Error('News link styling not applied: '+JSON.stringify(style));
+            const external = page.locator('.news-actions a[target="_blank"]');
+            if(await external.count()<10) throw Error('External links missing');
+            if((await external.allTextContents()).some(t=>t.includes('↗')||t.includes('opens in a new tab'))) throw Error('Visible external-link annotation remains');
             for (let i=0;i<await triggers.count();i++) {
               const trigger = triggers.nth(i);
-              await trigger.click();
-              await viewer.waitFor({state:'visible'});
-              if (!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('News photo failed '+i);
               const expected = await trigger.evaluate(a=>a.parentElement.querySelector('template').content.querySelectorAll('[data-news-photo]').length);
+              let popup, target, viewer;
+              if(mobile) {
+                await trigger.click();
+                target=page;
+                viewer=page.locator('#news-viewer');
+              } else {
+                [popup]=await Promise.all([page.waitForEvent('popup',{timeout:10000}),trigger.click()]);
+                target=popup;
+                viewer=popup.locator('.gallery-viewer-inner');
+              }
+              await viewer.waitFor({state:'visible'});
+              const full=viewer.locator('[data-news-full]');
+              if (!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('News photo failed '+i);
               if (await viewer.locator('[data-news-count]').textContent() !== '1 / '+expected) throw Error('Wrong photo count');
               if(expected>1) {
                 await viewer.locator('[data-news-next]').click();
                 if(await viewer.locator('[data-news-count]').textContent() !== '2 / '+expected) throw Error('Next failed');
                 if(!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('Second photo failed');
-                await page.keyboard.press('ArrowLeft');
+                await target.keyboard.press('ArrowLeft');
                 if(await viewer.locator('[data-news-count]').textContent() !== '1 / '+expected) throw Error('Keyboard failed');
-                await page.screenshot({path:'audit/news-popup-'+process.env.DEVICE+'.png'});
+                await target.screenshot({path:'audit/news-popup-'+process.env.DEVICE+'.png'});
               }
-              await page.keyboard.press('Escape');
-              await viewer.waitFor({state:'hidden'});
-              if(!(await trigger.evaluate(a=>document.activeElement===a))) throw Error('Focus restoration failed');
+              if(popup) {
+                await Promise.all([popup.waitForEvent('close'),popup.keyboard.press('Escape')]);
+              } else {
+                await page.keyboard.press('Escape');
+                await viewer.waitFor({state:'hidden'});
+                if(!(await trigger.evaluate(a=>document.activeElement===a))) throw Error('Focus restoration failed');
+              }
             }
-            const external = await page.locator('.news-actions a[target="_blank"]').count();
-            if(external<10) throw Error('External links missing');
             await page.screenshot({path:'audit/news-'+process.env.DEVICE+'.png',fullPage:true});
-            console.log(JSON.stringify({photoNews:await triggers.count(),externalLinks:external,allPhotoViewersPassed:true,viewport:page.viewportSize()}));
+            console.log(JSON.stringify({photoNews:await triggers.count(),externalLinks:await external.count(),mode:mobile?'compact dialog':'separate popup window',style,allPhotoViewersPassed:true}));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
