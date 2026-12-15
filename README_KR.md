@@ -418,3 +418,7 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - PI 요청에 따라 Home 기존 네 연구 주제와 설명을 유지하고 Research에서 승인된 자체 SVG 개념도 4개를 상단에 배치한 카드로 변경. 실제 실험 이미지로 오인되지 않도록 SVG/대체텍스트의 개념도 설명 유지. 그림과 제목은 Research 각 주제 앵커로 연결. 새 이미지 파일이나 외부 저작물은 추가하지 않음. 메인 H1/정체성, 최신 사진 3장, 연구 주제 설명, 대표 논문 4편은 유지.
 - Home Research Themes 하단 Explore research, Selected Research Highlights 하단 All publications 링크 추가. 기존 All news와 버튼 디자인 통일. Home 최신 3개 뉴스에 News의 제목 링크, 외부 링크, 사진/상세 팝업 동작을 동일하게 적용. _includes/news-actions.html 및 news-viewer.html로 공통화하여 _data/news.yml 수정 시 양 페이지 자동 반영. PC 680×600 창 및 모바일 대체 dialog 기존 정책 유지.
 - Home 실브라우저 검사에 이미지 4개 로딩, 3개 섹션 링크, 뉴스 팝업 및 외부 링크 검증 추가. 모바일/PC 모두 기존 News 닫힘 검증 적용. 실제 배포/검사 결과는 Actions에서 확인.
+
+### 2026-12-15 — Home 소개 중복 제거 및 사진 영역 제목 간소화
+
+- PI 승인: 메인 Hero와 Research Themes 사이 From signals to mechanisms 소개 카드 전체 삭제. 연구 철학은 Hero와 Research 페이지에서 설명하므로 Home의 중복 및 스크롤 길이 축소. Inside Yoon Lab 제목은 Research, collaboration, and lab life에서 Research and lab life로 축약하여 단독 life 줄바꿈 완화. 실제 사진 3장, 크기/배치/정렬 및 Gallery 링크, 나머지 Home과 Research 본문 유지.
