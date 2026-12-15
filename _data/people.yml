@@ -13,6 +13,10 @@ pi:
     - "Battery corrosion"
     - "Polymer and solid-state electrolytes"
     - "EIS/DRT, PITT/GITT, QCM, and transient analysis"
+  recognition:
+    - description: "Listed among the world's top 2% scientists (single-year citation impact, 2024–2026 editions)."
+      source: "https://doi.org/10.17632/btchxktzyw.9"
+      profile: "https://topscinet.com/scientist_profile/Yoon,%20Taeho/2012/?stype=single_year"
   education:
     - degree: "Ph.D."
       institution: "School of Chemical and Biological Engineering, Seoul National University, Korea"

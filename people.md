@@ -50,6 +50,16 @@ description: "Meet the principal investigator, graduate students, undergraduate 
       </div>
 
       <div class="pi-profile-details">
+        {% if pi.recognition and pi.recognition.size > 0 %}
+        <div>
+          <h4>Honors &amp; Recognition</h4>
+          <ul class="compact-list">
+            {% for item in pi.recognition %}
+              <li>{{ item.description | escape }} <a class="text-link" href="{{ item.source | escape }}" target="_blank" rel="noopener noreferrer">Data source</a> · <a class="text-link" href="{{ item.profile | escape }}" target="_blank" rel="noopener noreferrer">Listing history</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
         <div>
           <h4>Education</h4>
           <ul class="compact-list">

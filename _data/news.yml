@@ -1,3 +1,14 @@
+- date: "2026-10-07"
+  display_date: "2026.10"
+  category: "Recognition"
+  title: "Prof. Taeho Yoon listed among the world's top 2% scientists for the third consecutive year"
+  summary: "Prof. Taeho Yoon is included in the 2026 edition of the science-wide citation indicator database, marking three consecutive years of inclusion (2024–2026) in the single-year citation impact category."
+  external_links:
+    - label: "Data source"
+      url: "https://doi.org/10.17632/btchxktzyw.9"
+    - label: "Listing history"
+      url: "https://topscinet.com/scientist_profile/Yoon,%20Taeho/2012/?stype=single_year"
+
 - date: "2026-11"
   display_date: "2026.11"
   category: "Award"
