@@ -435,3 +435,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 
 - Join Us 소개 아래 2025 KECS 학회 단체사진 및 2025 Teacher's Day 단체사진을 기존 Gallery 파일에서 재사용. 학생 모집 문구, 2027 Fall 및 지원 방법/연구 문화는 변경하지 않음. Gallery로 연결하고 별도 이미지 복제 없음. PC 2열, 모바일 1열.
 - Contact는 실제 국제캠퍼스 사색의 광장 사진(2016, Wikimedia Commons, 1997au, CC BY-SA 4.0)을 주소 카드와 나란히 배치하고, Email/Inquiries를 아래 2열로 구성. 사진은 외부 원본 썸네일 URL 참조, 사진 설명·촬영연도·저작자·라이선스 링크 표시. 공학관 사진으로 오인되지 않게 사색의 광장 명시. 학교 공식 영문 Global Campus Map & Directions(https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050)의 College of Engineering 번호 6 확인 및 지도 링크 추가. 연구실 호수는 미확인으로 추가하지 않음. 기존 주소/이메일/문의 내용 유지. 외부 이미지 가용성과 배포된 실화면은 배포 후 확인 필요.
+
+- PI 최종 의견: Join Us에 추가한 학회 및 스승의 날 사진 두 장과 관련 Gallery 링크 영역만 제거하여 기존 모집 안내 중심 구성으로 복구. Gallery 원본 및 Contact의 국제캠퍼스 사진/지도/배치는 유지.
