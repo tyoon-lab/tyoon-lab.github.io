@@ -411,3 +411,10 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 
 - Pages 배포 #54/#55 성공. 배포 후 Lighthouse run 49444429829/49445033671은 News desktop의 Verify News photo viewer 단계만 실패(다른 8개 job 성공). News desktop Lighthouse 다섯 항목 100점 확인. 로그에서 Esc 입력 직후 Playwright keyboard.press가 닫힌 창에 대한 key-up 응답을 받지 못해 "Target page, context or browser has been closed" 발생. 실제 창 닫힘과 테스트 실패가 동시에 일어나는 경쟁 조건으로 판단.
 - 검사 코드만 수정: 창 닫힘 이벤트를 먼저 기다리고, 첫 항목은 닫기 버튼, 나머지는 Esc를 테스트. 해당 연결 종료 오류만 허용하되 10초 이내 실제 팝업 닫힘 및 원래 뉴스 페이지 생존을 필수 확인. 그 외 오류 및 사진 로딩/탐색 실패는 그대로 실패 처리. 홈페이지 소스/디자인/뉴스 데이터 변경 없음. 전체 재검사 결과는 새 Actions 실행에서 확인.
+
+### 2026-12-15 — Home 연구 이미지 및 하위 페이지 연결 개선
+
+- 이전 News PC 검사 오판 수정 후 Pages #56 및 Lighthouse run 49445832142 전체 성공 확인.
+- PI 요청에 따라 Home 기존 네 연구 주제와 설명을 유지하고 Research에서 승인된 자체 SVG 개념도 4개를 상단에 배치한 카드로 변경. 실제 실험 이미지로 오인되지 않도록 SVG/대체텍스트의 개념도 설명 유지. 그림과 제목은 Research 각 주제 앵커로 연결. 새 이미지 파일이나 외부 저작물은 추가하지 않음. 메인 H1/정체성, 최신 사진 3장, 연구 주제 설명, 대표 논문 4편은 유지.
+- Home Research Themes 하단 Explore research, Selected Research Highlights 하단 All publications 링크 추가. 기존 All news와 버튼 디자인 통일. Home 최신 3개 뉴스에 News의 제목 링크, 외부 링크, 사진/상세 팝업 동작을 동일하게 적용. _includes/news-actions.html 및 news-viewer.html로 공통화하여 _data/news.yml 수정 시 양 페이지 자동 반영. PC 680×600 창 및 모바일 대체 dialog 기존 정책 유지.
+- Home 실브라우저 검사에 이미지 4개 로딩, 3개 섹션 링크, 뉴스 팝업 및 외부 링크 검증 추가. 모바일/PC 모두 기존 News 닫힘 검증 적용. 실제 배포/검사 결과는 Actions에서 확인.

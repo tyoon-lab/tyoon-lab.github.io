@@ -65,9 +65,10 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-      - name: Verify News photo viewer
-        if: matrix.page == 'news'
+      - name: Verify News and Home photo viewer
+        if: matrix.page == 'news' || matrix.page == 'home'
         env:
+          PAGE: ${{ matrix.page }}
           DEVICE: ${{ matrix.device }}
         run: |
           set -euo pipefail
@@ -78,13 +79,23 @@ jobs:
             const browser = await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
             const mobile = process.env.DEVICE === 'mobile';
             const page = await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:1000}});
-            await page.goto('https://yoonlab.khu.ac.kr/news/',{waitUntil:'networkidle'});
+            const home=process.env.PAGE === 'home';
+            await page.goto('https://yoonlab.khu.ac.kr/'+(home?'':'news/'),{waitUntil:'networkidle'});
+            if(home) {
+              const cards=page.locator('.home-research-visual img');
+              if(await cards.count()!==4) throw Error('Missing home research visuals');
+              await cards.evaluateAll(imgs=>imgs.forEach(img=>img.loading='eager'));
+              if(!(await cards.evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false))))).every(Boolean)) throw Error('Home research image failed');
+              for(const path of ['/research/','/publications/','/news/']) {
+                if(await page.locator('.home-section-link[href="'+path+'"]').count()!==1) throw Error('Missing section link '+path);
+              }
+            }
             const triggers = page.locator('[data-news-open]');
-            if (await triggers.count() < 10) throw Error('News photo actions missing');
+            if (await triggers.count() < (home?2:10)) throw Error('News photo actions missing');
             const style = await page.locator('.news-action').first().evaluate(a=>({color:getComputedStyle(a).color,fontSize:getComputedStyle(a).fontSize,margin:getComputedStyle(a.parentElement).marginTop}));
             if(parseFloat(style.margin)<8 || parseFloat(style.fontSize)>=16 || style.color==='rgb(7, 20, 35)') throw Error('News link styling not applied: '+JSON.stringify(style));
             const external = page.locator('.news-actions a[target="_blank"]');
-            if(await external.count()<10) throw Error('External links missing');
+            if(await external.count()<(home?2:10)) throw Error('External links missing');
             if((await external.allTextContents()).some(t=>t.includes('↗')||t.includes('opens in a new tab'))) throw Error('Visible external-link annotation remains');
             for (let i=0;i<await triggers.count();i++) {
               const trigger = triggers.nth(i);
@@ -109,7 +120,7 @@ jobs:
                 if(!(await full.evaluate(img=>img.decode().then(()=>img.naturalWidth>0).catch(()=>false)))) throw Error('Second photo failed');
                 await target.keyboard.press('ArrowLeft');
                 if(await viewer.locator('[data-news-count]').textContent() !== '1 / '+expected) throw Error('Keyboard failed');
-                await target.screenshot({path:'audit/news-popup-'+process.env.DEVICE+'.png'});
+                await target.screenshot({path:'audit/'+process.env.PAGE+'-popup-'+process.env.DEVICE+'.png'});
               }
               if(popup) {
                 // Escape may close the popup before Playwright receives key-up.
@@ -128,7 +139,9 @@ jobs:
                 if(!(await trigger.evaluate(a=>document.activeElement===a))) throw Error('Focus restoration failed');
               }
             }
-            await page.screenshot({path:'audit/news-'+process.env.DEVICE+'.png',fullPage:true});
+            await page.locator('img').evaluateAll(imgs=>imgs.forEach(img=>img.loading='eager'));
+            await page.evaluate(()=>Promise.all(Array.from(document.images).filter(img=>img.src).map(img=>img.decode().catch(()=>{}))));
+            await page.screenshot({path:'audit/'+process.env.PAGE+'-'+process.env.DEVICE+'.png',fullPage:true});
             console.log(JSON.stringify({photoNews:await triggers.count(),externalLinks:await external.count(),mode:mobile?'compact dialog':'separate popup window',style,allPhotoViewersPassed:true}));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});

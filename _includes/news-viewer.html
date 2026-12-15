@@ -1,0 +1,16 @@
+<dialog class="gallery-viewer news-viewer" id="news-viewer" aria-labelledby="news-viewer-title">
+  <div class="gallery-viewer-inner">
+    <div class="gallery-viewer-top">
+      <p id="news-viewer-title"></p>
+      <button type="button" data-news-close aria-label="Close news viewer" autofocus>Close ×</button>
+    </div>
+    <p data-news-detail-text hidden></p>
+    <img data-news-full alt="" hidden>
+    <p data-news-caption aria-live="polite" hidden></p>
+    <div class="gallery-viewer-controls" data-news-controls hidden>
+      <button type="button" data-news-prev aria-label="Previous photo">← Previous</button>
+      <span data-news-count aria-live="polite"></span>
+      <button type="button" data-news-next aria-label="Next photo">Next →</button>
+    </div>
+  </div>
+</dialog>

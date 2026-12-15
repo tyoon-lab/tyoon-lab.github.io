@@ -72,17 +72,26 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
     <span class="section-kicker">Research Themes</span>
     <h2 class="section-title">Quantitative Diagnostics for Electrochemical Systems</h2>
     <p class="section-lead">We use electrochemical signals as quantitative probes of hidden interfacial states, transport processes, side reactions, corrosion, and degradation across energy materials and devices.</p>
-    <div class="grid-2" style="margin-top: 34px;">
+    <div class="grid-2 home-research-grid">
       {% for theme in site.data.research %}
-      <article class="theme-card">
-        <div class="theme-icon">{% include icon.html name=theme.icon %}</div>
-        <div>
-          <h3>{{ theme.title }}</h3>
-          <p>{{ theme.description }}</p>
+      {% assign visual = site.data.research_visual | where: "title", theme.title | first %}
+      <article class="theme-card home-research-card">
+        {% if visual.image %}
+        <a class="home-research-visual" href="{{ '/research/' | relative_url }}#{{ visual.slug }}" aria-label="Explore {{ theme.title | escape }}">
+          <img src="{{ visual.image | relative_url }}" width="600" height="330" alt="{{ visual.caption | escape }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="home-research-copy">
+          <div class="theme-icon" aria-hidden="true">{% include icon.html name=theme.icon %}</div>
+          <div>
+            <h3>{% if visual.slug %}<a href="{{ '/research/' | relative_url }}#{{ visual.slug }}">{{ theme.title }}</a>{% else %}{{ theme.title }}{% endif %}</h3>
+            <p>{{ theme.description }}</p>
+          </div>
         </div>
       </article>
       {% endfor %}
     </div>
+    <a class="btn secondary home-section-link" href="{{ '/research/' | relative_url }}">Explore research →</a>
   </div>
 </section>
 
@@ -139,20 +148,22 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
         </article>
         {% endfor %}
       </div>
+      <a class="btn secondary home-section-link" href="{{ '/publications/' | relative_url }}">All publications →</a>
     </div>
     <aside>
       <span class="section-kicker">News & Opportunities</span>
       <h2 class="section-title">Latest from the lab</h2>
       {% assign latest_news = site.data.news | sort: "date" | reverse %}
-{% for item in latest_news limit:3 %}
-     <article class="news-card">
-  <span class="category">{{ item.category }}</span>
-  <h3>{{ item.title }}</h3>
-  <p>{{ item.summary }}</p>
-  <time datetime="{{ item.date }}">{{ item.display_date | default: item.date }}</time>
-</article>
-{% endfor %}
-      <a class="btn secondary" href="{{ '/news/' | relative_url }}" style="margin-top: 10px; color: var(--navy-900); border-color: rgba(201,154,46,.45); background: var(--white);">All news →</a>
+      {% for item in latest_news limit:3 %}
+      <article class="news-card">
+        <span class="category">{{ item.category }}</span>
+        <h3>{% if item.link and item.link != "" %}<a href="{{ item.link | relative_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+        <p>{{ item.summary }}</p>
+        <time datetime="{{ item.date }}">{{ item.display_date | default: item.date }}</time>
+        {% include news-actions.html item=item index=forloop.index %}
+      </article>
+      {% endfor %}
+      <a class="btn secondary home-section-link" href="{{ '/news/' | relative_url }}">All news →</a>
     </aside>
   </div>
 </section>
@@ -168,3 +179,5 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
     </div>
   </div>
 </section>
+
+{% include news-viewer.html %}
