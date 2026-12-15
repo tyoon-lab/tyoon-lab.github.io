@@ -90,8 +90,8 @@ if (newsViewer) {
   function openCompactWindow(eventPhotos, text, heading, opener) {
     // Mobile browsers usually cannot honor popup dimensions; use the compact dialog there.
     if (window.matchMedia('(max-width: 640px), (pointer: coarse)').matches) return false;
-    const width = Math.min(560, screen.availWidth - 40);
-    const height = Math.min(500, screen.availHeight - 80);
+    const width = Math.min(680, screen.availWidth - 40);
+    const height = Math.min(600, screen.availHeight - 80);
     if (width < 300 || height < 300) return false;
     const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
     const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));

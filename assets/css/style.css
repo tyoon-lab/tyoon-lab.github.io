@@ -1535,12 +1535,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offs
 .news-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 11px; }
 .news-action { display: inline-flex; align-items: center; padding: 2px 0; color: var(--gold-text); font-size: .84rem; line-height: 1.45; font-weight: 550; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(137,103,29,.5); }
 .news-action:hover { color: var(--gold-text-on-tint); text-decoration-color: currentColor; }
-.news-viewer { width: min(560px, 92vw); max-width: 92vw; max-height: 88vh; max-height: 88dvh; }
+.news-viewer { width: min(680px, 92vw); max-width: 92vw; max-height: 88vh; max-height: 88dvh; }
 .news-viewer::backdrop { background: rgba(4,12,22,.30); }
 .news-viewer [hidden] { display: none !important; }
 .news-viewer [data-news-caption], .news-viewer [data-news-detail-text] { margin: 0; color: #fff; line-height: 1.45; font-size: .84rem; }
 .news-viewer [data-news-count] { margin-inline: auto; }
-.news-viewer img { max-height: 44vh; max-height: 44dvh; }
+.news-viewer img { max-height: 54vh; max-height: 54dvh; }
 .news-viewer .gallery-viewer-inner { gap: 10px; }
 .news-viewer .gallery-viewer-top p { font-size: .9rem; }
 .news-viewer button { padding: 5px 9px; font-size: .83rem; }
