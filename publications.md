@@ -20,7 +20,7 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
         <span class="section-kicker">Full List</span>
         <h2 class="section-title">Full publication list</h2>
       </div>
-      <p>Publications are shown in reverse chronological order. Thematic selected papers are integrated into the Research page to keep this page concise.</p>
+      <p>Publications are shown in reverse chronological order. Thematic selected papers are integrated into the Research page.</p>
     </div>
 
     {% assign year_groups = site.data.publications | group_by: "year" %}
