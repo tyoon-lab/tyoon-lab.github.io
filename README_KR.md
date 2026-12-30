@@ -444,3 +444,5 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - PI 요청으로 Full publication list 상단에 연도별 앵커 링크 추가. 기존 _data/publications.yml의 연도 그룹을 재사용하여 신규 연도 추가 시 바로가기도 자동 생성. PC/모바일 줄바꿈, 고정 헤더 아래로 이동하도록 scroll-margin 설정. 논문 데이터, 기존 순서, Publications 메뉴 및 Home 이미지는 변경하지 않음.
 
 - PI 화면 피드백을 반영하여 연도별 버튼의 사각 테두리/흰 배경을 없애고, muted gold의 텍스트 링크와 충분한 가로 간격으로 간소화. By year 라벨, 연도 앵커 기능, 모바일 줄바꿈 및 논문 목록은 유지.
+
+- PI 요청으로 By year 라벨을 삭제. 목록 상단의 연도 링크가 화면 위로 지나가면 우측 하단에 작은 ↑ Top 링크 표시, 클릭 시 Full publication list 제목 및 연도 바로가기 위치로 이동. 상단에 돌아오면 자동 숨김. 네이티브 앵커, 키보드 접근 및 기존 reduced-motion 설정을 사용하며 Publications 이외 페이지는 변경하지 않음.

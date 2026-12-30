@@ -161,3 +161,24 @@ if (newsViewer) {
   });
   newsViewer.addEventListener('click', event => { if (event.target === newsViewer) newsViewer.close(); });
 }
+
+
+// Publications: reveal the return link once the year index has scrolled out of view.
+const publicationYearNav = document.querySelector('.publication-year-nav');
+const publicationBackTop = document.querySelector('[data-publication-back-top]');
+if (publicationYearNav && publicationBackTop) {
+  let pendingPublicationScroll = false;
+  const syncPublicationTop = () => {
+    publicationBackTop.hidden = publicationYearNav.getBoundingClientRect().bottom > 0;
+    pendingPublicationScroll = false;
+  };
+  const queuePublicationTop = () => {
+    if (pendingPublicationScroll) return;
+    pendingPublicationScroll = true;
+    window.requestAnimationFrame(syncPublicationTop);
+  };
+  syncPublicationTop();
+  window.addEventListener('scroll', queuePublicationTop, { passive: true });
+  window.addEventListener('resize', queuePublicationTop, { passive: true });
+  window.addEventListener('pageshow', queuePublicationTop);
+}

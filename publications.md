@@ -15,7 +15,7 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
 
 <section class="section publication-list-section">
   <div class="container">
-    <div class="publication-list-head">
+    <div class="publication-list-head" id="publication-list-top" tabindex="-1">
       <div>
         <span class="section-kicker">Full List</span>
         <h2 class="section-title">Full publication list</h2>
@@ -25,7 +25,6 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
 
     {% assign year_groups = site.data.publications | group_by: "year" %}
     <nav class="publication-year-nav" aria-label="Jump to publications by year">
-      <span class="publication-year-label">By year</span>
       <div class="publication-year-links">
         {% for group in year_groups %}
         <a href="#year-{{ group.name | slugify }}">{{ group.name }}</a>
@@ -62,5 +61,6 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
       </section>
       {% endfor %}
     </div>
+    <a class="publication-back-top" href="#publication-list-top" data-publication-back-top aria-label="Back to publication year links" title="Back to publication year links" hidden><span aria-hidden="true">↑</span> Top</a>
   </div>
 </section>
