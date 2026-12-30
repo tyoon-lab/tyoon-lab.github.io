@@ -67,7 +67,7 @@
   display_date: "2026.12"
   category: "Recruiting"
   title: "Recruiting graduate students for Fall 2027 admission"
-  summary: "Yoon Lab is recruiting motivated MS, PhD, and combined MS–PhD students for Fall 2027 admission. Students interested in electrochemical diagnostics, degradation, corrosion, solid-state and polymer electrolytes, or battery safety are encouraged to contact us."
+  summary: "Yoon Lab is recruiting motivated students for MS, PhD, and integrated MS–PhD programs for Fall 2027 admission. Students interested in electrochemical diagnostics, degradation, corrosion, solid-state and polymer electrolytes, or battery safety are encouraged to contact us."
   link: "/join/"
   external_links:
     - label: "KHU graduate admissions"
@@ -85,14 +85,14 @@
 - date: "2026-02"
   display_date: "2026.02"
   category: "Graduation"
-  title: "Congratulations to Suhyeon Kim on her M.S. graduation"
-  summary: "Suhyeon Kim completed her M.S. degree in February 2026. Congratulations!"
+  title: "Congratulations to Suhyeon Kim on her MS graduation"
+  summary: "Suhyeon Kim completed her MS degree in February 2026. Congratulations!"
   link: "/people/"
 
 - date: "2025-11-24"
   category: "Thesis defense"
-  title: "Congratulations to Suhyeon Kim on her M.S. thesis defense"
-  summary: "Suhyeon Kim successfully presented her M.S. thesis defense in the Department of Chemical Engineering. Congratulations!"
+  title: "Congratulations to Suhyeon Kim on her MS thesis defense"
+  summary: "Suhyeon Kim successfully presented her MS thesis defense in the Department of Chemical Engineering. Congratulations!"
   link: ""
 
 - date: "2025-11-15"
@@ -141,7 +141,7 @@
 
 - date: "2025-04-30"
   category: "Recruiting"
-  title: "Open positions for MS, PhD, and combined MS–PhD students"
+  title: "Open positions for MS, PhD, and integrated MS–PhD students"
   summary: "Students interested in batteries, electrochemical diagnostics, corrosion, solid-state electrolytes, and polymer electrolytes are encouraged to contact us."
   link: "/join/"
 
@@ -157,13 +157,13 @@
 - date: "2024-09-02"
   category: "Recruiting"
   title: "Recruitment for Fall 2025 graduate students closed"
-  summary: "Recruitment for MS, combined MS–PhD, and PhD positions for Fall 2025 was announced and has now closed."
+  summary: "Recruitment for MS, PhD, and integrated MS–PhD positions for Fall 2025 was announced and has now closed."
   link: ""
 
 - date: "2024-06-15"
   category: "Recruiting"
   title: "Recruitment for Spring 2025 graduate students closed"
-  summary: "Recruitment for MS, combined MS–PhD, and PhD positions for Spring 2025 was announced and has now closed."
+  summary: "Recruitment for MS, PhD, and integrated MS–PhD positions for Spring 2025 was announced and has now closed."
   link: ""
 
 - date: "2023-09"

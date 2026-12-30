@@ -89,13 +89,15 @@ description: "Research at Yoon Lab spans mechanistic electrochemical diagnostics
       {% endfor %}
     </div>
     <details class="research-more">
-      <summary>More publications by publication category</summary>
-      <p>The broader publication categories below include sensing and energy materials in addition to the four research themes above.</p>
-      {% for theme in site.data.publication_themes %}
+      <summary>More publications by research theme</summary>
+      <p>Further published studies supporting the four research themes, including earlier applications of electrochemical sensing.</p>
+      {% for theme in site.data.research_visual %}
       <h3>{{ theme.title }}</h3>
       <ul>
-        {% assign theme_pubs = site.data.publications | where: "category", theme.slug | where: "research_featured", true | sort: "featured_order" %}
-        {% for paper in theme_pubs %}<li><a class="text-link" href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a> · {{ paper.journal | escape }}, {{ paper.year }}</li>{% endfor %}
+        {% for number in theme.evidence_papers %}
+        {% assign paper = site.data.publications | where: "number", number | first %}
+        {% if paper %}<li><a class="text-link" href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a> · {{ paper.journal | escape }}, {{ paper.year }}</li>{% endif %}
+        {% endfor %}
       </ul>
       {% endfor %}
     </details>

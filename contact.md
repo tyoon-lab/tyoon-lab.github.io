@@ -43,7 +43,9 @@ description: "Contact Yoon Lab in the Department of Chemical Engineering at Kyun
         </p>
         <div class="contact-visit">
           <h3>Campus location</h3>
-          <p>Global Campus · College of Engineering (No. 6 on the official campus map).</p>
+          <p><strong>Office:</strong> Woojungwon, Room 7043<br>
+          <strong>Laboratory:</strong> Experimental Research Building B, Room 115</p>
+          <p>Global Campus, Kyung Hee University.</p>
           <a class="btn secondary home-section-link" href="https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050" target="_blank" rel="noopener noreferrer">Campus map &amp; directions</a>
         </div>
       </article>
@@ -51,10 +53,11 @@ description: "Contact Yoon Lab in the Department of Chemical Engineering at Kyun
 
     <div class="contact-grid contact-inquiry-grid">
       <article class="contact-card">
-        <h2>Email</h2>
+        <h2>Email &amp; Telephone</h2>
         <p>
           <a href="mailto:{{ site.lab.email | default: 'tyoon@khu.ac.kr' }}">{{ site.lab.email | default: 'tyoon@khu.ac.kr' }}</a>
         </p>
+        <p><a href="tel:+82312012475">+82-31-201-2475</a></p>
         <p>
           For research collaboration, student inquiries, and academic correspondence.
         </p>

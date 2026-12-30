@@ -37,7 +37,7 @@ description: "Join Yoon Lab at Kyung Hee University. Graduate student recruitmen
         <div class="join-card-icon">01</div>
         <h3>Graduate students</h3>
         <p>
-          For Fall 2027 admission, prospective M.S., Ph.D., and integrated M.S.–Ph.D. students are encouraged to contact
+          For Fall 2027 admission, applicants to MS, PhD, and integrated MS–PhD programs are encouraged to contact
           the lab if they are interested in batteries, electrochemical diagnostics, degradation,
           corrosion, polymer electrolytes, or solid-state electrochemistry.
         </p>
