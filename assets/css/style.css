@@ -1376,6 +1376,7 @@ img { display: block; }
 }
 
 .home-photo-card {
+  cursor: zoom-in;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1444,7 +1445,7 @@ img { display: block; }
 .skip-link { position: absolute; top: 8px; left: 8px; z-index: 1000; transform: translateY(-200%); padding: 10px 16px; background: var(--white); color: var(--navy-900); border: 2px solid var(--gold-600); border-radius: 6px; }
 .skip-link:focus { transform: none; }
 a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offset: 3px; }
-.gallery-photo-link { display: block; background: var(--white); padding: 12px; border-bottom: 1px solid var(--border); }
+.gallery-photo-link { display: block; background: #f2f1ed; padding: 12px; border-bottom: 1px solid var(--border); cursor: zoom-in; }
 .gallery-photo-link:focus-visible { outline-offset: -4px; }
 .gallery-photo-link .gallery-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; clip-path: inset(0 var(--gallery-side-crop, 0%) 0 var(--gallery-side-crop, 0%)); }
 .gallery-viewer { width: min(94vw, 1100px); max-width: 94vw; max-height: 94vh; padding: 0; border: 0; border-radius: 14px; color: #fff; background: #101e30; overflow: auto; }

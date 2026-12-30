@@ -82,20 +82,12 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
 
     <div class="home-photo-grid">
       {% assign latest_gallery = site.data.gallery | sort: "date" | reverse %}
-      {% assign gallery_with_images = latest_gallery | where_exp: "item", "item.image and item.image != ''" %}
-      {% assign recent_lab_life = gallery_with_images | where: "category", "Lab life" | first %}
-      {% assign recent_research = gallery_with_images | where_exp: "item", "item.category != 'Lab life'" %}
-      {% assign home_gallery = recent_research %}
-      {% if recent_lab_life %}
-        {% assign lab_life_selection = gallery_with_images | where: "title", recent_lab_life.title | where: "date", recent_lab_life.date %}
-        {% assign home_gallery = lab_life_selection | concat: recent_research %}
-      {% endif %}
       {% assign photo_count = 0 %}
-      {% for item in home_gallery %}
+      {% for item in latest_gallery %}
       {% if item.image and item.image != "" and photo_count < 3 %}
-      <a class="home-photo-card" href="{{ '/gallery/' | relative_url }}">
+      <a class="home-photo-card" href="{{ item.image | relative_url }}" data-gallery-photo aria-label="View full photo: {{ item.title | escape }}" data-caption="{{ item.title | escape }} · {{ item.date | escape }}">
         <img src="{{ item.image | relative_url }}"
-             alt=""
+             alt="{{ item.title | escape }}"
              loading="lazy">
         <span class="home-photo-copy">
           <small>{{ item.category }} · {{ item.date }}</small>
@@ -108,6 +100,7 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
     </div>
   </div>
 </section>
+{% include gallery-viewer.html %}
 <!-- === Inside Yoon Lab photo strip: END === -->
 
 <section class="section">
