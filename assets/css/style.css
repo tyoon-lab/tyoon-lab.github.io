@@ -1646,9 +1646,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offs
   position: absolute;
   z-index: 1;
   bottom: 0;
-  /* Keep callouts inside the reading width; allow a slight artwork bleed. */
-  right: max(18px, calc((100% - var(--container)) / 2 - 16px));
-  width: min(580px, 47%);
+  /* Give the artwork more visual weight while anchoring it to the reading width. */
+  right: max(0px, calc((100% - var(--container)) / 2 - 84px));
+  width: min(710px, 52%);
   aspect-ratio: 1309 / 878;
   pointer-events: none;
   mix-blend-mode: lighten;
@@ -1669,6 +1669,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offs
 .hero-leaders { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 1.6; }
 .hero-targets { fill: #fff; }
 .hero-labels text { fill: rgba(255, 255, 255, .9); font-size: 25px; font-weight: 500; }
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .hero-scene { right: 6px; width: 49%; }
+}
 @media (min-width: 901px) and (max-width: 1199px) {
   .hero-scene { right: 20px; width: 44%; }
   .hero-labels text { font-size: 36px; }
