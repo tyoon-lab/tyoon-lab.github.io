@@ -25,7 +25,7 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
 
     {% assign year_groups = site.data.publications | group_by: "year" %}
     <nav class="publication-year-nav" aria-label="Jump to publications by year">
-      <span class="publication-year-label">Jump to year</span>
+      <span class="publication-year-label">By year</span>
       <div class="publication-year-links">
         {% for group in year_groups %}
         <a href="#year-{{ group.name | slugify }}">{{ group.name }}</a>
