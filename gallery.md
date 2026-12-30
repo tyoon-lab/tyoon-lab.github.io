@@ -35,7 +35,7 @@ description: "Photos from Yoon Lab at Kyung Hee University, including conference
       <article class="gallery-card">
         {% if item.image and item.image != "" %}
           <a class="gallery-photo-link" href="{{ item.image | relative_url }}" data-gallery-photo aria-label="View full photo: {{ item.title | escape }}" data-caption="{{ item.title | escape }} · {{ item.date | escape }}">
-            <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" class="gallery-image" loading="lazy">
+            <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" class="gallery-image"{% if item.side_crop %} style="--gallery-side-crop: {{ item.side_crop }}%;"{% endif %} loading="lazy">
           </a>
         {% else %}
           <div class="gallery-placeholder" aria-hidden="true">

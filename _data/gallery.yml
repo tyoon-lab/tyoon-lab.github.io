@@ -62,30 +62,35 @@
   category: "Lab life"
   date: "2025-05-22"
   image: "/assets/images/gallery/group-photo-2025-05-22.jpg"
+  side_crop: 5.5
   description: "Yoon Lab members celebrating Teacher's Day."
 
 - title: "Teacher's Day photo booth"
   category: "Lab life"
   date: "2024-05-02"
   image: "/assets/images/gallery/lab-photo-booth-2024-05-02.jpg"
+  side_crop: 31.25
   description: "Photo booth snapshots from the Teacher's Day celebration."
 
 - title: "Farewell gathering"
   category: "Lab life"
   date: "2023-09-02"
   image: "/assets/images/gallery/farewell-2023-09-02.jpg"
+  side_crop: 12.5
   description: "A farewell gathering with Yoon Lab members."
 
 - title: "Year-end party"
   category: "Lab life"
   date: "2022-12-22"
   image: "/assets/images/gallery/year-end-party-2022-12-22.jpg"
+  side_crop: 31.125
   description: "Yoon Lab members at the year-end gathering."
 
 - title: "Group lunch"
   category: "Lab life"
   date: "2022-09-27"
   image: "/assets/images/gallery/group-lunch-2022-09-27.jpg"
+  side_crop: 12.5
   description: "Group lunch with lab members."
 
 - title: "Summer workshop"
@@ -110,6 +115,7 @@
   category: "Conference"
   date: "2021-10-28"
   image: "/assets/images/gallery/kiche-fall-meeting-2021-10-28.jpg"
+  side_crop: 31.625
   description: "Yoon Lab members at the 2021 KIChE Fall Meeting."
 
 - title: "Undergraduate graduation"
@@ -122,6 +128,7 @@
   category: "Conference"
   date: "2020-07-18"
   image: "/assets/images/gallery/kecs-spring-meeting-2020-07-18.jpg"
+  side_crop: 12.5
   description: "Yoon Lab members at the Korean Electrochemical Society Spring Meeting."
 
 - title: "Lab opening"
