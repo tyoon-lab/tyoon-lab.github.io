@@ -23,10 +23,19 @@ description: "Journal publications by Yoon Lab on electrochemical diagnostics, b
       <p>Publications are shown in reverse chronological order. Thematic selected papers are integrated into the Research page to keep this page concise.</p>
     </div>
 
+    {% assign year_groups = site.data.publications | group_by: "year" %}
+    <nav class="publication-year-nav" aria-label="Jump to publications by year">
+      <span class="publication-year-label">Jump to year</span>
+      <div class="publication-year-links">
+        {% for group in year_groups %}
+        <a href="#year-{{ group.name | slugify }}">{{ group.name }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+
     <div class="full-publication-list slim-publication-list">
-      {% assign year_groups = site.data.publications | group_by: "year" %}
       {% for group in year_groups %}
-      <section class="publication-year-group">
+      <section class="publication-year-group" id="year-{{ group.name | slugify }}">
         <h3>{{ group.name }}</h3>
         <div class="publication-entry-list">
           {% for paper in group.items %}

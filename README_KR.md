@@ -437,3 +437,8 @@ GitHub Desktop에서 diff 확인 → 설명적인 commit → push → Actions의
 - Contact는 실제 국제캠퍼스 사색의 광장 사진(2016, Wikimedia Commons, 1997au, CC BY-SA 4.0)을 주소 카드와 나란히 배치하고, Email/Inquiries를 아래 2열로 구성. 사진은 외부 원본 썸네일 URL 참조, 사진 설명·촬영연도·저작자·라이선스 링크 표시. 공학관 사진으로 오인되지 않게 사색의 광장 명시. 학교 공식 영문 Global Campus Map & Directions(https://www.khu.ac.kr/eng/user/contents/view.do?menuNo=300050)의 College of Engineering 번호 6 확인 및 지도 링크 추가. 연구실 호수는 미확인으로 추가하지 않음. 기존 주소/이메일/문의 내용 유지. 외부 이미지 가용성과 배포된 실화면은 배포 후 확인 필요.
 
 - PI 최종 의견: Join Us에 추가한 학회 및 스승의 날 사진 두 장과 관련 Gallery 링크 영역만 제거하여 기존 모집 안내 중심 구성으로 복구. Gallery 원본 및 Contact의 국제캠퍼스 사진/지도/배치는 유지.
+
+
+### 2026-12-30 — Publications 연도별 바로가기
+
+- PI 요청으로 Full publication list 상단에 연도별 앵커 링크 추가. 기존 _data/publications.yml의 연도 그룹을 재사용하여 신규 연도 추가 시 바로가기도 자동 생성. PC/모바일 줄바꿈, 고정 헤더 아래로 이동하도록 scroll-margin 설정. 논문 데이터, 기존 순서, Publications 메뉴 및 Home 이미지는 변경하지 않음.
