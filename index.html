@@ -17,11 +17,42 @@ description: "Yoon Lab at Kyung Hee University develops mechanistic electrochemi
         <a class="btn secondary" href="{{ '/join/' | relative_url }}">Join Us →</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <img src="{{ '/assets/images/hero-electrochemical-interface.webp' | relative_url }}"
-           width="1000" height="1000"
-           alt="Conceptual illustration of ion transport within a porous electrode–electrolyte interface and an abstract electrochemical response."
-           fetchpriority="high" decoding="async">
+    <div class="signal-card">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Abstract electrochemical signal illustration">
+        <defs>
+          <linearGradient id="wave" x1="0" x2="1">
+            <stop offset="0" stop-color="#d6a21e"/>
+            <stop offset="1" stop-color="#70b8ff"/>
+          </linearGradient>
+          <radialGradient id="node" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff1c2"/>
+            <stop offset="1" stop-color="#d6a21e"/>
+          </radialGradient>
+        </defs>
+        <rect width="520" height="420" fill="rgba(255,255,255,0.02)"/>
+        <path d="M40 300 C100 210, 145 350, 210 240 S315 175, 372 238 S444 315, 488 190" fill="none" stroke="url(#wave)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M52 338 H476" stroke="rgba(255,255,255,.25)"/>
+        <path d="M70 348 V72" stroke="rgba(255,255,255,.25)"/>
+        <text x="405" y="365" fill="rgba(255,255,255,.55)" font-size="18">Z′</text>
+        <text x="28" y="88" fill="rgba(255,255,255,.55)" font-size="18">−Z″</text>
+        <g stroke="rgba(255,255,255,.3)" stroke-width="2">
+          <line x1="260" y1="78" x2="325" y2="118"/>
+          <line x1="325" y1="118" x2="392" y2="82"/>
+          <line x1="325" y1="118" x2="326" y2="190"/>
+          <line x1="326" y1="190" x2="392" y2="230"/>
+          <line x1="326" y1="190" x2="258" y2="228"/>
+        </g>
+        <g>
+          <circle cx="260" cy="78" r="13" fill="url(#node)"/>
+          <circle cx="325" cy="118" r="18" fill="#70b8ff" opacity=".95"/>
+          <circle cx="392" cy="82" r="12" fill="url(#node)"/>
+          <circle cx="326" cy="190" r="18" fill="#70b8ff" opacity=".85"/>
+          <circle cx="392" cy="230" r="13" fill="url(#node)"/>
+          <circle cx="258" cy="228" r="12" fill="url(#node)"/>
+        </g>
+        <text x="82" y="84" fill="rgba(255,255,255,.62)" font-size="20">EIS · DRT · PITT · QCM</text>
+        <text x="282" y="314" fill="rgba(255,255,255,.45)" font-size="18">interface / transport / side reaction</text>
+      </svg>
     </div>
   </div>
 </section>
