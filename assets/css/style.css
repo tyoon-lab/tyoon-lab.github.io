@@ -1667,3 +1667,50 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b98518; outline-offs
   #publication-list-top { scroll-margin-top: 165px; }
   .publication-back-top { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
 }
+
+/* Home hero scene: electrode particles with diagnostic callouts */
+.hero { background: linear-gradient(135deg, var(--navy-950), var(--navy-900)); }
+.hero::after { content: none; }
+.hero-scene {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  /* measured from the page centre, so it stays beside the text on wide screens */
+  left: calc(50% + 80px);
+  width: min(820px, calc(50% - 60px));
+  aspect-ratio: 1309 / 878;
+  pointer-events: none;
+  mix-blend-mode: lighten;
+}
+.hero-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent 4%, #000 24%, #000 80%, transparent 98%), linear-gradient(to bottom, transparent, #000 14%);
+  mask-composite: intersect;
+}
+.hero-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-leaders { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 1.6; }
+.hero-targets { fill: #fff; }
+.hero-labels text { fill: rgba(255, 255, 255, .9); font-size: 25px; font-weight: 500; }
+@media (min-width: 901px) and (max-width: 1199px) {
+  .hero-scene { left: 58%; width: 42%; }
+  .hero-labels text { font-size: 36px; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); padding-bottom: 0 !important; }
+  .hero-scene {
+    position: relative;
+    left: auto;
+    width: 100%;
+    max-width: 640px;
+    margin: 36px auto 0;
+  }
+  .hero-labels text { font-size: 36px; }
+}
