@@ -42,12 +42,12 @@ pi:
       period: "Oct. 2014 – Jan. 2017"
 
 graduate_students:
-  - name: "Seonghyeon Park"
+  - name: "Seong Hyeon Park"
     role: "MS student"
     email: "2025310120@khu.ac.kr"
     photo: "/assets/images/people/person-candidate-1.jpg"
     topic: "Polymer electrolytes and electrolyte diagnostic methods"
-  - name: "Yunju Kang"
+  - name: "Yun Ju Kang"
     role: "MS student"
     email: "rkddbswn72@khu.ac.kr"
     photo: "/assets/images/people/yunju-kang.jpg"
@@ -60,7 +60,7 @@ graduate_students:
 
   - name: "Uihyeon Lee"
     role: "Early-start MS student"
-    email: "lordsvill@khu.ac.kr"
+    email: "lordswill@khu.ac.kr"
     photo: "/assets/images/people/uihyeon-lee.jpg"
     topic: "Battery safety, thermal-runaway diagnosis, and QCM-based diagnostics"
 
